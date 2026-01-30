@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cfij4hd1bqqg4"]
+
+[ext_resource type="Texture2D" uid="uid://ccx1dfnrewmyg" path="res://Assets/Sci-Fi corridor/T_Atlas.png" id="1_rx3ef"]
+[ext_resource type="Texture2D" uid="uid://f8nnnv2jsbc1" path="res://Assets/Sci-Fi corridor/MI_Atlas_E_01_Emissive.png" id="2_2k0ho"]
+
+[resource]
+resource_name = "MI_Atlas_E_01"
+albedo_texture = ExtResource("1_rx3ef")
+metallic = 0.35
+roughness = 0.5
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_operator = 1
+emission_texture = ExtResource("2_2k0ho")

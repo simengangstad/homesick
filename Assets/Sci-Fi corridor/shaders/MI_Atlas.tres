@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ctof0ykeljtsl"]
+
+[ext_resource type="Texture2D" uid="uid://ccx1dfnrewmyg" path="res://Assets/Sci-Fi corridor/T_Atlas.png" id="1_b8pua"]
+
+[resource]
+resource_name = "MI_Atlas"
+albedo_texture = ExtResource("1_b8pua")
+metallic = 0.35
+roughness = 0.5

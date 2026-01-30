@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://41ch30d2ueh"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_pw7ab"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pw7ab"]
+albedo_color = Color(0.19793725, 0.19793722, 0.19793722, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pw7ab"]
+
+[node name="Box" type="Node3D" unique_id=1010420390]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1976650886]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=286753394]
+mesh = SubResource("BoxMesh_pw7ab")
+surface_material_override/0 = SubResource("StandardMaterial3D_pw7ab")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1908470735]
+shape = SubResource("BoxShape3D_pw7ab")

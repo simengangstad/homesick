@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dgixw0xo4kv6"]
+
+[ext_resource type="PackedScene" uid="uid://41ch30d2ueh" path="res://scenes/Box.tscn" id="1_134mv"]
+
+[node name="EngineRoom" type="Node3D" unique_id=919384817]
+
+[node name="Ground" parent="." unique_id=1010420390 instance=ExtResource("1_134mv")]
+transform = Transform3D(50, 0, 0, 0, 1, 0, 0, 0, 10, 0, 0, 0)
+
+[node name="LeftWall" parent="." unique_id=1604989713 instance=ExtResource("1_134mv")]
+transform = Transform3D(50, 0, 0, 0, 5, 0, 0, 0, 1, 0, 2, -5.5)
+
+[node name="RightWall1" parent="." unique_id=1159029569 instance=ExtResource("1_134mv")]
+transform = Transform3D(10, 0, 0, 0, 5, 0, 0, 0, 1, 20, 2, 5.5)
+
+[node name="RightWall2" parent="." unique_id=794822783 instance=ExtResource("1_134mv")]
+transform = Transform3D(36, 0, 0, 0, 5, 0, 0, 0, 1, -7, 2, 5.5)
+
+[node name="GroundByDoor" parent="." unique_id=2125930153 instance=ExtResource("1_134mv")]
+transform = Transform3D(4, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 5.5)
+
+[node name="BackWall" parent="." unique_id=281503385 instance=ExtResource("1_134mv")]
+transform = Transform3D(1, 0, 0, 0, 5, 0, 0, 0, 12, -25.5, 2, 0)
+
+[node name="FrontWall" parent="." unique_id=1103179358 instance=ExtResource("1_134mv")]
+transform = Transform3D(1, 0, 0, 0, 5, 0, 0, 0, 12, 25.5, 2, 0)

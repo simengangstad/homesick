@@ -1,3 +1,22 @@
 [gd_scene format=3 uid="uid://bxby3apsgxlug"]
 
+[ext_resource type="PackedScene" uid="uid://dgixw0xo4kv6" path="res://scenes/rooms/EngineRoom.tscn" id="1_e0an3"]
+[ext_resource type="PackedScene" uid="uid://e010naygmtxx" path="res://scenes/rooms/Quarters.tscn" id="2_p5pve"]
+[ext_resource type="PackedScene" uid="uid://dvjj2endg28nv" path="res://scenes/rooms/ControlRoom.tscn" id="3_urblq"]
+
 [node name="Map" type="Node3D" unique_id=2005482293]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=715767050]
+transform = Transform3D(1, 0, 0, 0, 0.65225714, 0.75799775, 0, -0.75799775, 0.65225714, 0, 28.080036, 47.966026)
+
+[node name="LeftEngineRoom" parent="." unique_id=919384817 instance=ExtResource("1_e0an3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52687454, 0, 0)
+
+[node name="Quarters" parent="." unique_id=1924137903 instance=ExtResource("2_p5pve")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.003, 0, 22)
+
+[node name="ControlRoom" parent="." unique_id=298514465 instance=ExtResource("3_urblq")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 21.774235)
+
+[node name="RightEngineRoom" parent="." unique_id=820035682 instance=ExtResource("1_e0an3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, -1, 0.5, 0, 75.5)

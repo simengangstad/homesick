@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dvjj2endg28nv"]
+
+[ext_resource type="PackedScene" uid="uid://41ch30d2ueh" path="res://scenes/Box.tscn" id="1_k1x1q"]
+
+[node name="ControlRoom" type="Node3D" unique_id=1924137903]
+
+[node name="Ground" parent="." unique_id=1760539178 instance=ExtResource("1_k1x1q")]
+transform = Transform3D(60, 0, 0, 0, 1, 0, 0, 0, 30, -7.5, 0, -32.141903)
+
+[node name="Ground2" parent="." unique_id=2119383631 instance=ExtResource("1_k1x1q")]
+transform = Transform3D(14, 0, 0, 0, 1, 0, 0, 0, 32, -30.5, 0, -1.1419029)
+
+[node name="LeftWall" type="Node3D" parent="." unique_id=355621553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.1419029)
+
+[node name="Wall1" parent="LeftWall" unique_id=1463315865 instance=ExtResource("1_k1x1q")]
+transform = Transform3D(35, 0, 0, 0, 5, 0, 0, 0, 1, -6, 2, -15.5)
+
+[node name="Wall2" parent="LeftWall" unique_id=991247074 instance=ExtResource("1_k1x1q")]
+transform = Transform3D(7, 0, 0, 0, 5, 0, 0, 0, 1, 19, 2, -15.5)
+
+[node name="Wall3" parent="LeftWall" unique_id=699694543 instance=ExtResource("1_k1x1q")]
+transform = Transform3D(-14, 0, -8.742278e-08, 0, 5, 0, 1.2239188e-06, 0, -1, -31.499992, 2, 16.5)
+
+[node name="Ground" parent="LeftWall" unique_id=1580051403 instance=ExtResource("1_k1x1q")]
+transform = Transform3D(4, 0, -6.3573026e-08, 0, 1, 0, 2.542921e-07, 0, 1, 13.5, 0, -15.5)
+
+[node name="RightWall" type="Node3D" parent="." unique_id=1508144615]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -63.141903)
+
+[node name="Wall1" parent="RightWall" unique_id=1979484354 instance=ExtResource("1_k1x1q")]
+transform = Transform3D(34, 0, 0, 0, 5, 0, 0, 0, 1, -5.5, 2, -15.5)
+
+[node name="Wall2" parent="RightWall" unique_id=493464030 instance=ExtResource("1_k1x1q")]
+transform = Transform3D(23, 0, 0, 0, 5, 0, 0, 0, 1, 27, 2, -15.5)
+
+[node name="Ground" parent="RightWall" unique_id=428476914 instance=ExtResource("1_k1x1q")]
+transform = Transform3D(-4, 0, 1.509958e-07, 0, 1, 0, -6.039832e-07, 0, -1, 13.5, 0, -15.5)
+
+[node name="FrontWall" parent="." unique_id=2037373769 instance=ExtResource("1_k1x1q")]
+transform = Transform3D(1, 0, 0, 0, 5, 0, 0, 0, 62, -38, 2, -16.141903)
+
+[node name="BackWall3" parent="." unique_id=246110463 instance=ExtResource("1_k1x1q")]
+transform = Transform3D(1, 0, 0, 0, 5, 0, 0, 0, 33, -24, 2, -0.6419029)
+
+[node name="BackWall2" parent="." unique_id=489664151 instance=ExtResource("1_k1x1q")]
+transform = Transform3D(1, 0, 0, 0, 5, 0, 0, 0, 32, 23, 2, -32.141903)

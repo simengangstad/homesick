@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bh6dru24nbi0l"]
+
+[ext_resource type="Script" uid="uid://jcnxjhwmx8a7" path="res://scripts/crew_member.gd" id="1_ycu3g"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ycu3g"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ycu3g"]
+albedo_color = Color(1, 0, 0.11764706, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2b6s5"]
+
+[node name="CrewMember" type="CharacterBody3D" unique_id=1995726610]
+script = ExtResource("1_ycu3g")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1174935211]
+avoidance_enabled = true
+debug_enabled = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1915222149]
+mesh = SubResource("CapsuleMesh_ycu3g")
+surface_material_override/0 = SubResource("StandardMaterial3D_ycu3g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1197944033]
+shape = SubResource("CapsuleShape3D_2b6s5")
+
+[connection signal="target_reached" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_target_reached"]
+[connection signal="velocity_computed" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_velocity_computed"]

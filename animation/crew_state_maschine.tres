@@ -1,0 +1,28 @@
+[gd_resource type="AnimationNodeStateMachine" format=3 uid="uid://c42gecnmi2ja0"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ve1jp"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8xuhe"]
+animation = &"Walking"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ve1jp"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_60taw"]
+advance_mode = 2
+advance_expression = "velocity"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ke5iy"]
+advance_mode = 2
+advance_expression = "!velocity"
+
+[resource]
+states/End/position = Vector2(957.5, 87)
+states/Idle/node = SubResource("AnimationNodeAnimation_ve1jp")
+states/Idle/position = Vector2(541, 102)
+states/Start/position = Vector2(269.5, 59)
+states/Walking/node = SubResource("AnimationNodeAnimation_8xuhe")
+states/Walking/position = Vector2(539.5, -26)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_ve1jp"), "Idle", "Walking", SubResource("AnimationNodeStateMachineTransition_60taw"), "Walking", "Idle", SubResource("AnimationNodeStateMachineTransition_ke5iy")]
+graph_offset = Vector2(-90, -205)

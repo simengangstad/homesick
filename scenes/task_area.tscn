@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://d1u2lygnau0nt"]
+
+[ext_resource type="Script" uid="uid://dlk3lcfklq15x" path="res://scripts/task.gd" id="1_8rpyb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8rpyb"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_8rpyb"]
+
+[node name="Task Area" type="Area3D" unique_id=763477906]
+script = ExtResource("1_8rpyb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2094924314]
+shape = SubResource("BoxShape3D_8rpyb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=817976966]
+transform = Transform3D(1, 0, 0, 0, 0.11509627, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_8rpyb")

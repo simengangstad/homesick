@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ictu2432s3s3" path="res://scripts/facehugger.gd" id="1_lo238"]
 [ext_resource type="Shader" uid="uid://bljri0ie4f7i7" path="res://scripts/vignette.gdshader" id="2_n8jey"]
-[ext_resource type="Shader" uid="uid://dqx4pwu3nrt1j" path="res://scripts/black_vignette.gdshader" id="3_n8jey"]
+[ext_resource type="Shader" path="res://scripts/black_vignette.gdshader" id="3_n8jey"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tfhxg"]
 shader = ExtResource("2_n8jey")

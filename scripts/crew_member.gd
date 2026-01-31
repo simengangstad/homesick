@@ -220,15 +220,9 @@ func _on_move(delta: float):
 	
 	navigation_agent_3d.velocity = direction * SPEED * delta
 
-func _on_navigation_agent_3d_target_reached() -> void:
-	# Only return to idle if not alerted
-	if state != State.CHASING:
-		state = State.IDLE
-
 func _on_navigation_agent_3d_velocity_computed(safe_velocity: Vector3) -> void:
 	if is_on_floor():
 		velocity = safe_velocity
-
 
 func _on_vision_area_body_exited(body: Node3D) -> void:
 	if body not in visible_bodies:
@@ -241,3 +235,9 @@ func _on_vision_area_body_entered(body: Node3D) -> void:
 	if body not in visible_bodies:
 		visible_bodies.append(body)
 	pass # Replace with function body.
+
+
+func _on_navigation_agent_3d_navigation_finished() -> void:
+	# Only return to idle if not alerted
+	if state != State.CHASING:
+		state = State.IDLE

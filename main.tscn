@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://cswkm1hk0t74l" path="res://scripts/gui.gd" id="3_1bvp3"]
 [ext_resource type="Shader" uid="uid://toh4pbdojlh6" path="res://GUI/skill_check.gdshader" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://0a1480lxr86n" path="res://scenes/Facehugger.tscn" id="6_7mycd"]
-[ext_resource type="PackedScene" uid="uid://d1u2lygnau0nt" path="res://scenes/task_area.tscn" id="6_272bh"]
+[ext_resource type="PackedScene" uid="uid://ctlp6c0jtjcnl" path="res://scenes/task_area.tscn" id="6_272bh"]
 [ext_resource type="Script" uid="uid://whxhwkrqsbqb" path="res://scripts/game_manager.gd" id="7_272bh"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_7mycd"]

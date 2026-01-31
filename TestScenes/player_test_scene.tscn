@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bd4b3mdvc01i"]
 
 [ext_resource type="PackedScene" uid="uid://fyjqmt0ver4q" path="res://scenes/Facehugger.tscn" id="1_7gqxh"]
+[ext_resource type="PackedScene" uid="uid://bh6dru24nbi0l" path="res://scenes/CrewMember.tscn" id="2_4talh"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_2pkcw"]
 
@@ -9,17 +10,6 @@ size = Vector2(50, 50)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gkg3d"]
 albedo_color = Color(0.2527313, 0.2527313, 0.17380385, 1)
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_eo5vh"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7gqxh"]
-albedo_color = Color(0.3529412, 1, 0.1764706, 1)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_n5ajh"]
-material = SubResource("StandardMaterial3D_7gqxh")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n5ajh"]
-albedo_color = Color(1, 0.16862746, 0.05882353, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_n5ajh"]
 size = Vector3(4, 4, 4)
@@ -38,29 +28,10 @@ shape = SubResource("WorldBoundaryShape3D_2pkcw")
 mesh = SubResource("PlaneMesh_2bkgc")
 surface_material_override/0 = SubResource("StandardMaterial3D_gkg3d")
 
-[node name="ControllableHost" type="CharacterBody3D" parent="." unique_id=1564414605]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9860387, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ControllableHost" unique_id=133707506]
-shape = SubResource("CapsuleShape3D_eo5vh")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="ControllableHost" unique_id=1082443043]
-mesh = SubResource("CapsuleMesh_n5ajh")
-
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1466848980]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.806841, 2.4362285, 0)
 light_energy = 6.069
 light_indirect_energy = 12.881
-
-[node name="ControllableHost2" type="CharacterBody3D" parent="." unique_id=1727761965]
-transform = Transform3D(-0.4807592, 0, 0.8768527, 0, 1, 0, -0.8768527, 0, -0.4807592, 3.8942327, 0.9860387, -2.2739608)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ControllableHost2" unique_id=1538808154]
-shape = SubResource("CapsuleShape3D_eo5vh")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="ControllableHost2" unique_id=1044863565]
-mesh = SubResource("CapsuleMesh_n5ajh")
-surface_material_override/0 = SubResource("StandardMaterial3D_n5ajh")
 
 [node name="Cube" type="StaticBody3D" parent="." unique_id=1922654421]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -8.183435)
@@ -91,3 +62,9 @@ shape = SubResource("BoxShape3D_n5ajh")
 
 [node name="Facehugger" parent="." unique_id=1860249609 instance=ExtResource("1_7gqxh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0.71443295)
+
+[node name="CrewMember2" parent="." unique_id=736321929 instance=ExtResource("2_4talh")]
+transform = Transform3D(0.99997824, -0.00559979, 0.0034978148, 0.0056104665, 0.9999796, -0.003052324, -0.003480664, 0.003071867, 0.9999893, 0.0068802834, 1.1561761, -0.082345486)
+
+[node name="CrewMember" parent="." unique_id=1995726610 instance=ExtResource("2_4talh")]
+transform = Transform3D(0.99997824, -0.00559979, 0.0034978148, 0.0056104665, 0.9999796, -0.003052324, -0.003480664, 0.003071867, 0.9999893, 3.1490328, 1.1622807, -2.6026955)

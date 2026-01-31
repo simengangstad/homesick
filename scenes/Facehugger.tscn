@@ -11,18 +11,19 @@ shader_parameter/vignette_intensity = 0.4
 
 [sub_resource type="SphereMesh" id="SphereMesh_lo238"]
 
-[node name="FacehuggerBody" type="RigidBody3D" unique_id=132442193]
+[node name="Facehugger" type="RigidBody3D" unique_id=132442193 node_paths=PackedStringArray("player_camera", "facehugger_collider", "red_screen_edges_ui")]
 axis_lock_angular_x = true
 axis_lock_angular_y = true
 axis_lock_angular_z = true
 contact_monitor = true
 max_contacts_reported = 1
+script = ExtResource("1_lo238")
+player_camera = NodePath("PlayerCamera")
+facehugger_collider = NodePath("CollisionShape3D")
+red_screen_edges_ui = NodePath("PlayerCamera/RedVignette")
 
 [node name="PlayerCamera" type="Camera3D" parent="." unique_id=1339270274]
 current = true
-
-[node name="TargetRaycast" type="RayCast3D" parent="PlayerCamera" unique_id=1251295018]
-target_position = Vector3(0, 0, -2)
 
 [node name="RedVignette" type="ColorRect" parent="PlayerCamera" unique_id=82377895]
 visible = false
@@ -34,17 +35,10 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.6656041, 3.6098065e-08, 6.256998e-07, 1)
 
-[node name="Facehugger" type="Node3D" parent="." unique_id=1860249609 node_paths=PackedStringArray("player_camera", "facehugger_body", "facehugger_collider", "red_screen_edges_ui")]
-script = ExtResource("1_lo238")
-player_camera = NodePath("../PlayerCamera")
-facehugger_body = NodePath("..")
-facehugger_collider = NodePath("../CollisionShape3D")
-red_screen_edges_ui = NodePath("../PlayerCamera/RedVignette")
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1717890822]
 shape = SubResource("SphereShape3D_lo238")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=772857136]
 mesh = SubResource("SphereMesh_lo238")
 
-[connection signal="body_entered" from="." to="Facehugger" method="_on_facehugger_body_body_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

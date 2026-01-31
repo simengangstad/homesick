@@ -1,4 +1,4 @@
-extends CharacterBody3D
+class_name CrewMember extends CharacterBody3D
 
 # Constants
 const SPEED = 250.0
@@ -27,6 +27,16 @@ var face: Node3D = null
 # Node references
 @onready var navigation_agent_3d: NavigationAgent3D = $NavigationAgent3D
 
+var attached_facehugger: FaceHugger = null
+
+# This is called by the facehugger when attaching
+func attach_facehugger(facehugger: FaceHugger) -> void:
+	attached_facehugger = facehugger
+
+# This is called by the facehugger when detaching
+func detach_facehugger() -> void:
+	attached_facehugger = null
+
 func _ready() -> void:
 	# Add to crew member group for easy reference
 	add_to_group("crew_members")
@@ -52,9 +62,12 @@ func _on_alert(player_position: Vector3) -> void:
 	state = State.ALERTED
 
 func _physics_process(delta: float) -> void:
+	if attached_facehugger:
+		return  # CharacteBody is controlled by the facehugger script
+
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-	
+
 	match state:
 		State.IDLE:
 			_on_idle()

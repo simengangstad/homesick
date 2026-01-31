@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bmq1h73jvmiik"]
 
 [ext_resource type="PackedScene" uid="uid://bxby3apsgxlug" path="res://map.tscn" id="1_ig7tw"]
-[ext_resource type="Script" uid="uid://ictu2432s3s3" path="res://scripts/player_controller.gd" id="1_lquwl"]
 [ext_resource type="PackedScene" uid="uid://bh6dru24nbi0l" path="res://scenes/CrewMember.tscn" id="2_0xm2m"]
-[ext_resource type="Script" path="res://scripts/gui.gd" id="3_1bvp3"]
+[ext_resource type="Script" uid="uid://cswkm1hk0t74l" path="res://scripts/gui.gd" id="3_1bvp3"]
 [ext_resource type="Shader" uid="uid://toh4pbdojlh6" path="res://GUI/skill_check.gdshader" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://fyjqmt0ver4q" path="res://scenes/Facehugger.tscn" id="6_7mycd"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_0xm2m"]
 vertices = PackedVector3Array(10.5, -0.6465254, 3.5, 10.75, -0.6465254, -3.25, -22.75, -0.6465254, -3.25, -22.75, -0.6465254, 3.5, 13.25, -0.6465254, 4.75, 13.25, -0.6465254, 6.25, 14, -0.6465254, 6.25, 14.25, -0.6465254, 4.25, 12.5, -0.6465254, 3.75, 15.25, -0.6465254, 3.5, 16.5, -0.6465254, -3.25, 16.75, -0.6465254, 3.5, 24, -0.6465254, 3.5, 24, -0.6465254, -3.25, -13.75, -0.6465254, 38, -13, -0.6465254, 38, -13, -0.6465254, 36.75, -14, -0.6465254, 36.25, 21, -0.6465254, 35.5, 21, -0.6465254, 8.75, 15.25, -0.6465254, 8.75, 14, -0.6465254, 7.5, 13, -0.6465254, 8, -20.75, -0.6465254, 8.75, -20.75, -0.6465254, 35.5, -15, -0.6465254, 35.5, 12, -0.6465254, 8.75, -11.75, -0.6465254, 35.5, 26.25, -0.6465254, 37.25, 35.75, -0.6465254, 37.25, 35.75, -0.6465254, 8.5, 26.25, -0.6465254, 8.5, 26.25, -0.6465254, 39.25, 25, -0.6465254, 40.5, 16.75, -0.6465254, 67.25, 35.75, -0.6465254, 67.25, 16.5, -0.6465254, 40.5, -13, -0.6465254, 39.25, -14, -0.6465254, 39.75, -15, -0.6465254, 40.5, -20.75, -0.6465254, 40.5, -20.75, -0.6465254, 67.25, -11.75, -0.6465254, 40.5, 10.5, -0.6465254, 67.25, 10.75, -0.6465254, 40.5, 12, -0.6465254, 67.25, 13, -0.6465254, 68.5, 14.25, -0.6465254, 68.5, 15.25, -0.6465254, 67.25)
@@ -37,21 +37,7 @@ shader_parameter/zone3_enabled = false
 shader_parameter/zone_color = Color(0.2, 1, 0.4, 1)
 shader_parameter/edge_softness = 0.0070000003325
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lquwl"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7gqxh"]
-albedo_color = Color(0.3529412, 1, 0.1764706, 1)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_7mycd"]
-material = SubResource("StandardMaterial3D_7gqxh")
-
 [node name="Main" type="Node3D" unique_id=560875295]
-
-[node name="PlayerController" type="Node3D" parent="." unique_id=2012976486 node_paths=PackedStringArray("host_character", "player_camera")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9860387, 0)
-script = ExtResource("1_lquwl")
-host_character = NodePath("../StartingHost")
-player_camera = NodePath("../StartingHost/PlayerCamera")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=8693950]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.615869, 2.5659437, -1.6588516)
@@ -116,18 +102,5 @@ grow_vertical = 0
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="StartingHost" type="CharacterBody3D" parent="." unique_id=1942382859]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.063171, 3.558023, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StartingHost" unique_id=1161059096]
-shape = SubResource("CapsuleShape3D_lquwl")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StartingHost" unique_id=1382878389]
-mesh = SubResource("CapsuleMesh_7mycd")
-
-[node name="PlayerCamera" type="Camera3D" parent="StartingHost" unique_id=1292226605]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-current = true
-
-[node name="TargetRaycast" type="RayCast3D" parent="StartingHost/PlayerCamera" unique_id=1448543170]
-target_position = Vector3(0, 0, -2)
+[node name="FacehuggerBody" parent="." unique_id=132442193 instance=ExtResource("6_7mycd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.137849, 0)

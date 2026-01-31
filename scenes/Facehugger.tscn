@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://fyjqmt0ver4q"]
+[gd_scene format=3 uid="uid://0a1480lxr86n"]
 
 [ext_resource type="Script" uid="uid://ictu2432s3s3" path="res://scripts/facehugger.gd" id="1_lo238"]
 [ext_resource type="Shader" uid="uid://bljri0ie4f7i7" path="res://scripts/vignette.gdshader" id="2_n8jey"]

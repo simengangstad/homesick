@@ -9,7 +9,7 @@ albedo_color = Color(1, 0, 0.11764706, 1)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2b6s5"]
 
-[node name="CrewMember" type="CharacterBody3D" unique_id=1995726610]
+[node name="CrewMember" type="CharacterBody3D" unique_id=1995726610 groups=["crew"]]
 script = ExtResource("1_ycu3g")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1174935211]

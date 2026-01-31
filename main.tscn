@@ -4,8 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://bh6dru24nbi0l" path="res://scenes/CrewMember.tscn" id="2_0xm2m"]
 [ext_resource type="Script" uid="uid://cswkm1hk0t74l" path="res://scripts/gui.gd" id="3_1bvp3"]
 [ext_resource type="Shader" uid="uid://toh4pbdojlh6" path="res://GUI/skill_check.gdshader" id="3_h2yge"]
-[ext_resource type="PackedScene" uid="uid://0a1480lxr86n" path="res://scenes/Facehugger.tscn" id="6_7mycd"]
-[ext_resource type="PackedScene" uid="uid://ctlp6c0jtjcnl" path="res://scenes/task_area.tscn" id="6_272bh"]
+[ext_resource type="PackedScene" uid="uid://fyjqmt0ver4q" path="res://scenes/Facehugger.tscn" id="6_7mycd"]
+[ext_resource type="PackedScene" uid="uid://d1u2lygnau0nt" path="res://scenes/task_area.tscn" id="6_272bh"]
 [ext_resource type="Script" path="res://scripts/game_manager.gd" id="7_272bh"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_7mycd"]
@@ -62,9 +62,6 @@ transform = Transform3D(1, 0, 0, 0, 0.36006194, 0.9329284, 0, -0.93292844, 0.360
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=851218305]
 environment = SubResource("Environment_0xm2m")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=976767436]
-transform = Transform3D(1, 0, 0, 0, -0.77710205, 0.62937456, 0, -0.62937456, -0.77710205, 0, 13.783373, 10.932085)
 
 [node name="Crew" type="Node3D" parent="." unique_id=2011600878]
 

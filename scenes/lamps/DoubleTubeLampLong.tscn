@@ -9,7 +9,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0012949705, 0, 0)
 
 [node name="OmniLight3D12" type="OmniLight3D" parent="." unique_id=1130015414]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005935222, 0.10009368, 0.007711336)
-light_energy = 0.03
+light_energy = 1.152
 light_indirect_energy = 0.0
 light_volumetric_fog_energy = 0.0
 light_size = 3.0
@@ -17,7 +17,7 @@ omni_range = 1.0
 
 [node name="OmniLight3D13" type="OmniLight3D" parent="." unique_id=1954016264]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005935222, 0.10009368, -0.16922449)
-light_energy = 0.03
+light_energy = 1.152
 light_indirect_energy = 0.0
 light_volumetric_fog_energy = 0.0
 light_size = 3.0

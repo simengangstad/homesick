@@ -44,6 +44,11 @@ _subresources={
 "use_external/fallback_path": "res://Assets/Sci-Fi corridor/shaders/MI_Atlas.tres",
 "use_external/path": "uid://ctof0ykeljtsl"
 }
+},
+"nodes": {
+"PATH:SM_Wall_08_A_01_2m6": {
+"generate/physics": true
+}
 }
 }
 gltf/naming_version=2

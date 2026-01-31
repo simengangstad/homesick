@@ -4,18 +4,23 @@ const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 const LOOK_SENSITIVITY = 0.001
 const IMPULSE_FORCE = 7.0
+const MAX_HEALTH = 100.0
+const DAMAGE_PER_SECOND = 10.0
+const REGEN_PER_SECOND = 5.0
 
 @export var host_character: CharacterBody3D = null
 @export var player_camera: Camera3D = null
 @export var facehugger_body: RigidBody3D = null
 @export var facehugger_collider: CollisionShape3D = null
+@export var red_screen_edges_ui: ColorRect = null
 
 var previous_host_character: CharacterBody3D = null
+var health = MAX_HEALTH
 
 func take_over_host(new_host: CharacterBody3D):
 	assert(new_host)
 	host_character = new_host
-	facehugger_body.reparent(new_host, true)
+	facehugger_body.reparent(new_host)
 	facehugger_body.rotation = Vector3.ZERO
 	player_camera.rotation = Vector3.ZERO
 	facehugger_body.position = Vector3.UP * 0.5  # TODO maybe don't hardcode relative camera transform
@@ -27,6 +32,8 @@ func _ready() -> void:
 	assert(facehugger_body)
 	assert(facehugger_collider)
 	assert(player_camera)
+	assert(red_screen_edges_ui)
+	red_screen_edges_ui.visible = true  # it's not visible by default to avoid editor clutter
 
 func _input(event) -> void:
 	if event.is_action_pressed("ui_cancel"):
@@ -41,7 +48,7 @@ func _input(event) -> void:
 
 func _physics_process(delta: float) -> void:
 	# this can unassign host character, so it must be first
-	if Input.is_action_just_pressed("interact"):
+	if Input.is_action_just_pressed("jump"):
 		previous_host_character = host_character
 		if previous_host_character:
 			previous_host_character.set_collision_layer_value(1, 0)
@@ -50,16 +57,25 @@ func _physics_process(delta: float) -> void:
 		facehugger_body.freeze = false
 		facehugger_body.reparent(get_tree().root)
 		var camera_forward := -player_camera.global_basis.z
-		facehugger_body.apply_impulse(camera_forward * IMPULSE_FORCE)
+		
+		if previous_host_character or facehugger_body.linear_velocity.length() < 2.5:
+			facehugger_body.apply_impulse(camera_forward * IMPULSE_FORCE)
 
+	var normalized_health = clamp(1.0 - (health / MAX_HEALTH), 0, 1)
+	red_screen_edges_ui.material.set("shader_parameter/vignette_intensity", normalized_health)
 	if not host_character:
+		health -= DAMAGE_PER_SECOND * delta
+		if health < 0:
+			print("DEAD")  # TODO game manager
 		return  # after this is host logic, don't run if no host
+	else:
+		# TODO only if host_character has health
+		health += REGEN_PER_SECOND * delta
+		if health > MAX_HEALTH:
+			health = MAX_HEALTH
 
 	if not host_character.is_on_floor():
 		host_character.velocity += host_character.get_gravity() * delta
-
-	if Input.is_action_just_pressed("jump") and host_character.is_on_floor():
-		host_character.velocity.y = JUMP_VELOCITY
 
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forwards", "move_backwards")
 	var direction := (host_character.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()

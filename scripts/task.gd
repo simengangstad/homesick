@@ -6,7 +6,7 @@ signal task_started
 signal task_completed
 signal task_failed
 
-# Export variables for task configuration
+ # Export variables for task configuration
 @export var task_difficulty: int = 1  # 1-5 scale
 @export var required_successes: int = 3
 @export var skill_check_frequency: float = 2.0  # seconds between checks

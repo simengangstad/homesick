@@ -1,10 +1,11 @@
 class_name CrewMember extends CharacterBody3D
 
 # Constants
-const SPEED = 250.0
+const SPEED = 100.0
 const MAX_HEALTH = 200.0
 @export var ALERT_RANGE = 100.0  # 5 meter alert detection range
 @export var CHASE_SPEED = 300.0  # Speed when chasing player
+@onready var crew_animated: Node3D = %crew_animated
 
 # States
 enum State { IDLE, WAITING_TO_MOVE, MOVE, ALERTED, CHASING, SEARCHING }
@@ -107,6 +108,11 @@ func _physics_process(delta: float) -> void:
 			_on_searching(delta)
 
 	move_and_slide()
+	
+	# Rotate crew_animated to face velocity direction
+	var horizontal_velocity = Vector3(velocity.x, 0, velocity.z)
+	if horizontal_velocity.length() > 0.1:
+		crew_animated.rotation.y = atan2(horizontal_velocity.x, horizontal_velocity.z)
 
 func _on_alerted() -> void:
 	# Move towards the alert target position

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://hcr62mnvog8p"]
+
+[ext_resource type="PackedScene" uid="uid://cll578431bpes" path="res://Assets/Sci-Fi corridor/SM_Generator_01_B.gltf" id="1_1iovw"]
+
+[node name="CircularGenerator" type="Node3D" unique_id=1369155309]
+
+[node name="SM_Generator_01_B2" parent="." unique_id=655534923 instance=ExtResource("1_1iovw")]

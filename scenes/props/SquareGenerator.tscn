@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dypb6byhokehg"]
+
+[ext_resource type="PackedScene" uid="uid://cfhybrvfrwklh" path="res://Assets/Sci-Fi corridor/SM_Generator_01.gltf" id="1_632ab"]
+
+[node name="Generator" type="Node3D" unique_id=597228680]
+
+[node name="SM_Generator_012" parent="." unique_id=938972696 instance=ExtResource("1_632ab")]
+transform = Transform3D(0.9848077, 0, -0.17364818, 0, 1, 0, 0.17364818, 0, 0.9848077, 0, 0, 0)

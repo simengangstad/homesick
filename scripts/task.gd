@@ -1,0 +1,130 @@
+extends Area3D
+class_name TaskArea
+
+# Signals for task mode communication
+signal task_started
+signal task_completed
+signal task_failed
+
+# Export variables for task configuration
+@export var task_difficulty: int = 1  # 1-5 scale
+@export var required_successes: int = 3
+@export var skill_check_frequency: float = 2.0  # seconds between checks
+@export var interaction_prompt: String = "Press E to start task"
+
+# Internal state
+var player_in_area: bool = false
+var task_active: bool = false
+var success_count: int = 0
+var face: Node3D = null
+var gui_controller: CanvasLayer = null
+
+# UI elements
+var interaction_label: Label = null
+
+func _ready() -> void:
+	# Add to task areas group for easy reference
+	add_to_group("task_areas")
+	
+	# Connect area signals
+	body_entered.connect(_on_body_entered)
+	body_exited.connect(_on_body_exited)
+	
+	# Find references to other systems (with fallback)
+	face = get_tree().get_first_node_in_group("player")
+	gui_controller = get_tree().get_first_node_in_group("gui")
+	
+	# Create interaction prompt UI
+	create_interaction_prompt()
+	
+	# Connect to GUI signals when available
+	if gui_controller:
+		gui_controller.skill_check_success.connect(_on_skill_check_success)
+		gui_controller.skill_check_failed.connect(_on_skill_check_failed)
+
+func create_interaction_prompt() -> void:
+	# Create a simple interaction prompt (you may want to customize this)
+	var prompt_container = Control.new()
+	prompt_container.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	interaction_label = Label.new()
+	interaction_label.text = interaction_prompt
+	interaction_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	prompt_container.add_child(interaction_label)
+	prompt_container.visible = false
+	get_tree().current_scene.add_child.call_deferred(prompt_container)
+
+func _on_body_entered(body: Node3D) -> void:
+	# Check if body is the player's host character
+	if face and face.host_character and body == face.host_character:
+		player_in_area = true
+		show_interaction_prompt()
+
+func _on_body_exited(body: Node3D) -> void:
+	# Check if body is the player's host character
+	if face and face.host_character and body == face.host_character:
+		player_in_area = false
+		hide_interaction_prompt()
+		if task_active:
+			cancel_task()
+
+func show_interaction_prompt() -> void:
+	if interaction_label and interaction_label.get_parent():
+		interaction_label.get_parent().visible = true
+
+func hide_interaction_prompt() -> void:
+	if interaction_label and interaction_label.get_parent():
+		interaction_label.get_parent().visible = false
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("interact") and player_in_area and not task_active:
+		start_task()
+
+func start_task() -> void:
+	task_active = true
+	success_count = 0
+	hide_interaction_prompt()
+	
+	# Signal to disable player movement
+	task_started.emit()
+	
+	# Signal GUI to start skill checks
+	if gui_controller:
+		gui_controller.start_task_mode(task_difficulty, skill_check_frequency)
+
+func _on_skill_check_success() -> void:
+	success_count += 1
+	print("Task progress: ", success_count, "/", required_successes)
+	
+	if success_count >= required_successes:
+		complete_task()
+
+func _on_skill_check_failed() -> void:
+	print("Skill check failed! Alerting crew members...")
+	
+	# Tell player controller to emit alert
+	if face:
+		face.emit_player_alert()
+	
+	task_failed.emit()
+
+func complete_task() -> void:
+	task_active = false
+	print("Task completed successfully!")
+	task_completed.emit()
+	
+	# Signal GUI to stop skill checks
+	if gui_controller:
+		gui_controller.end_task_mode()
+	
+	# Show interaction prompt again if player still in area
+	if player_in_area:
+		show_interaction_prompt()
+
+func cancel_task() -> void:
+	task_active = false
+	success_count = 0
+	task_failed.emit()
+	
+	# Signal GUI to stop skill checks
+	if gui_controller:
+		gui_controller.end_task_mode()

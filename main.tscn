@@ -63,9 +63,6 @@ transform = Transform3D(1, 0, 0, 0, 0.36006194, 0.9329284, 0, -0.93292844, 0.360
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=851218305]
 environment = SubResource("Environment_0xm2m")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=976767436]
-transform = Transform3D(1, 0, 0, 0, -0.77710205, 0.62937456, 0, -0.62937456, -0.77710205, 0, 13.783373, 10.932085)
-
 [node name="Crew" type="Node3D" parent="." unique_id=2011600878]
 
 [node name="1" parent="Crew" unique_id=1995726610 instance=ExtResource("2_0xm2m")]

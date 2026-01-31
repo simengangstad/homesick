@@ -48,7 +48,7 @@ func _input(event) -> void:
 
 func _physics_process(delta: float) -> void:
 	# this can unassign host character, so it must be first
-	if Input.is_action_just_pressed("interact"):
+	if Input.is_action_just_pressed("jump"):
 		previous_host_character = host_character
 		if previous_host_character:
 			previous_host_character.set_collision_layer_value(1, 0)
@@ -74,9 +74,6 @@ func _physics_process(delta: float) -> void:
 
 	if not host_character.is_on_floor():
 		host_character.velocity += host_character.get_gravity() * delta
-
-	if Input.is_action_just_pressed("jump") and host_character.is_on_floor():
-		host_character.velocity.y = JUMP_VELOCITY
 
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forwards", "move_backwards")
 	var direction := (host_character.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()

@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://dgixw0xo4kv6"]
+
+[ext_resource type="PackedScene" uid="uid://bo7d2fjv3bt28" path="res://scenes/rooms/Room2.tscn" id="1_ysvb3"]
+[ext_resource type="PackedScene" uid="uid://1jkthg7l7d66" path="res://scenes/corridors/Corridor1.tscn" id="2_4nnck"]
+[ext_resource type="PackedScene" uid="uid://dlh1nx6th66wx" path="res://scenes/intersections/Intersection1.tscn" id="3_umggy"]
+[ext_resource type="PackedScene" uid="uid://bllpwqo5ts324" path="res://scenes/corridors/Corridor2.tscn" id="4_cdojd"]
+[ext_resource type="PackedScene" uid="uid://clo5pm112ds4o" path="res://scenes/intersections/Corner.tscn" id="5_lxvq8"]
+[ext_resource type="PackedScene" uid="uid://60jnwyaq40bo" path="res://scenes/corridors/CorridorWithWindow.tscn" id="6_xeee6"]
+[ext_resource type="PackedScene" uid="uid://l6rugb2rhlc3" path="res://scenes/rooms/SmallRoom.tscn" id="7_t5hof"]
+[ext_resource type="PackedScene" uid="uid://de7hmbqkygq5f" path="res://scenes/intersections/TIntersection.tscn" id="8_qjmq4"]
+[ext_resource type="PackedScene" uid="uid://1r72hepyej3f" path="res://scenes/corridors/Corridor4.tscn" id="9_ismwy"]
+[ext_resource type="PackedScene" uid="uid://cwky3j6wno40c" path="res://scenes/rooms/RoomWithTwoDoors.tscn" id="10_b783u"]
+[ext_resource type="PackedScene" uid="uid://hcr62mnvog8p" path="res://scenes/props/CircularGenerator.tscn" id="11_e02gv"]
+[ext_resource type="PackedScene" uid="uid://dypb6byhokehg" path="res://scenes/props/SquareGenerator.tscn" id="12_nsf4k"]
+[ext_resource type="PackedScene" uid="uid://6nqh7gmdn8fu" path="res://scenes/corridors/FillerCorridor.tscn" id="13_54goi"]
+
+[node name="EngineRoom" type="Node3D" unique_id=919384817]
+
+[node name="Room2" parent="." unique_id=2062840699 instance=ExtResource("1_ysvb3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2539935, 0, 0)
+
+[node name="Corridor3" parent="." unique_id=498515709 instance=ExtResource("2_4nnck")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 9.980036, 0, 0)
+
+[node name="Corridor2" parent="." unique_id=1532824713 instance=ExtResource("2_4nnck")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.9999995, 0, 0)
+
+[node name="Intersection1" parent="." unique_id=299774222 instance=ExtResource("3_umggy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.8, 0, -0.3)
+
+[node name="Corridor4" parent="." unique_id=110667923 instance=ExtResource("4_cdojd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.9, 0, 0)
+
+[node name="Intersection3" parent="." unique_id=1003908263 instance=ExtResource("5_lxvq8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.869425, 0, -0.29442167)
+
+[node name="Room3" parent="." unique_id=297957638 instance=ExtResource("1_ysvb3")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14.900002, 0, 7.8999996)
+
+[node name="Corridor5" parent="." unique_id=1294402625 instance=ExtResource("2_4nnck")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.3, 0, -5.3)
+
+[node name="Corridor6" parent="." unique_id=606008632 instance=ExtResource("4_cdojd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.3, 0, -9.3)
+
+[node name="Corridor7" parent="." unique_id=2003531170 instance=ExtResource("6_xeee6")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 19.3, 0, -14.1)
+
+[node name="Corridor8" parent="." unique_id=740644497 instance=ExtResource("6_xeee6")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 23.3, 0, -14.1)
+
+[node name="Corridor10" parent="." unique_id=1137342570 instance=ExtResource("6_xeee6")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 33.5, 0, -14.1)
+
+[node name="Intersection4" parent="." unique_id=703842175 instance=ExtResource("5_lxvq8")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14.3, 0, -14.254)
+
+[node name="Room4" parent="." unique_id=1694070643 instance=ExtResource("7_t5hof")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 28.2, 0, -5.8)
+
+[node name="Intersection2" parent="." unique_id=1872139221 instance=ExtResource("8_qjmq4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.294405, -1.1920929e-07, -14.000375)
+
+[node name="Intersection5" parent="." unique_id=627025524 instance=ExtResource("5_lxvq8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.584225, 0, -14.236295)
+
+[node name="Intersection6" parent="." unique_id=1092618469 instance=ExtResource("5_lxvq8")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 24.8, 0, 5.7000003)
+
+[node name="Corridor9" parent="." unique_id=1089333350 instance=ExtResource("9_ismwy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 19.849745, 0, -0.22575414)
+
+[node name="Corridor" parent="." unique_id=1379221765 instance=ExtResource("2_4nnck")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 29.773258, 0, 5.58774)
+
+[node name="Corridor11" parent="." unique_id=206878334 instance=ExtResource("4_cdojd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 33.77326, 0, 5.58774)
+
+[node name="Intersection7" parent="." unique_id=335934128 instance=ExtResource("8_qjmq4")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 38.8, 0, 5.2000003)
+
+[node name="Intersection8" parent="." unique_id=1084427130 instance=ExtResource("8_qjmq4")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 38.8, 0, -8.2481785)
+
+[node name="Corridor12" parent="." unique_id=634749715 instance=ExtResource("2_4nnck")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.5, 0, -3.2)
+
+[node name="Room5" parent="." unique_id=1990630916 instance=ExtResource("10_b783u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.900513, 0, -8.277012)
+
+[node name="Room6" parent="." unique_id=1271153769 instance=ExtResource("10_b783u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.200516, 0, -8.277012)
+
+[node name="Corridor13" parent="." unique_id=687723562 instance=ExtResource("9_ismwy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.696564, 0, 0.32163426)
+
+[node name="CircularGenerator" parent="." unique_id=1369155309 instance=ExtResource("11_e02gv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.268875, 0.00010228157, 3.0283453)
+
+[node name="Generator" parent="." unique_id=597228680 instance=ExtResource("12_nsf4k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0, -3.2)
+
+[node name="Corridor14" parent="." unique_id=1771758347 instance=ExtResource("6_xeee6")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 54, 0, -8.3)
+
+[node name="Corridor15" parent="." unique_id=770346545 instance=ExtResource("2_4nnck")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 68.2, 0, -8.2)
+
+[node name="Intersection9" parent="." unique_id=2096255326 instance=ExtResource("5_lxvq8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.15417, 0, -8.2795105)
+
+[node name="Corridor16" parent="." unique_id=1740742862 instance=ExtResource("9_ismwy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 43.738667, 0, 5.3316255)
+
+[node name="Corridor17" parent="." unique_id=970345819 instance=ExtResource("9_ismwy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 47.738667, 0, 5.3316255)
+
+[node name="Corridor18" parent="." unique_id=64012986 instance=ExtResource("9_ismwy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 51.738667, 0, 5.3316255)
+
+[node name="Intersection10" parent="." unique_id=233393715 instance=ExtResource("8_qjmq4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.72864, 0, 5.161513)
+
+[node name="Room7" parent="." unique_id=857588590 instance=ExtResource("10_b783u")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 56.8, 0, 13.4)
+
+[node name="Corridor19" parent="." unique_id=805101939 instance=ExtResource("4_cdojd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 61.68533, 0, 5.182247)
+
+[node name="Corridor20" parent="." unique_id=1557927127 instance=ExtResource("4_cdojd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 65.68533, 0, 5.182247)
+
+[node name="Corridor21" parent="." unique_id=1780320238 instance=ExtResource("4_cdojd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 68.18533, 0, 5.182247)
+
+[node name="Intersection11" parent="." unique_id=1518479382 instance=ExtResource("5_lxvq8")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 73.15, 0, 5.1)
+
+[node name="Intersection12" parent="." unique_id=283949305 instance=ExtResource("8_qjmq4")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 73.06316, 0, -2.2761903)
+
+[node name="FillerCorridor" parent="." unique_id=1385556333 instance=ExtResource("13_54goi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.7, 72.6983, 0, 1.3939594)
+
+[node name="Room8" parent="." unique_id=338117201 instance=ExtResource("7_t5hof")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 81.200005, 0.1, -2.3)

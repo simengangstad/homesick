@@ -4,7 +4,7 @@ const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 const LOOK_SENSITIVITY = 0.001
 const IMPULSE_FORCE = 7.0
-const MAX_HEALTH = 100.0
+const MAX_HEALTH = 50.0
 const DAMAGE_PER_SECOND = 10.0
 const REGEN_PER_SECOND = 5.0
 

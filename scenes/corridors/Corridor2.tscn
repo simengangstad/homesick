@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://bllpwqo5ts324"]
+
+[ext_resource type="PackedScene" uid="uid://c4kqjxe4dhwdj" path="res://Assets/Sci-Fi corridor/SM_Wall_02.gltf" id="4_kh1vo"]
+[ext_resource type="PackedScene" uid="uid://dkprb6xlfwmbw" path="res://Assets/Sci-Fi corridor/SM_Floor_04_A5.gltf" id="55_6o0ha"]
+[ext_resource type="PackedScene" uid="uid://rmyta32rrrc" path="res://Assets/Sci-Fi corridor/SM_Floor_04_A15.gltf" id="65_1ednm"]
+[ext_resource type="PackedScene" uid="uid://75vmc4svikbu" path="res://Assets/Sci-Fi corridor/SM_Pillar_7.gltf" id="70_dcm76"]
+[ext_resource type="PackedScene" uid="uid://db5sa22bdksfg" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_19.gltf" id="71_kj6u7"]
+[ext_resource type="PackedScene" uid="uid://dwry0uvrp8blb" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_17.gltf" id="72_4ei5p"]
+[ext_resource type="PackedScene" uid="uid://bmek8ymtdrfiu" path="res://scenes/lamps/DoubleTubeLampShort.tscn" id="74_hg2dn"]
+[ext_resource type="PackedScene" uid="uid://cu0dtm4dl4336" path="res://scenes/lamps/DoubleTubeLampLong.tscn" id="75_d4gvp"]
+[ext_resource type="PackedScene" uid="uid://d3l6e66vqoswk" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_30.gltf" id="78_lh2m2"]
+
+[node name="Corridor2" type="Node3D" unique_id=805101939]
+
+[node name="Wall" type="Node3D" parent="." unique_id=1300482747]
+
+[node name="SM_Wall_023" parent="Wall" unique_id=1101059173 instance=ExtResource("4_kh1vo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.8, 0, 0)
+
+[node name="SM_Wall_024" parent="Wall" unique_id=1028073727 instance=ExtResource("4_kh1vo")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.8, 0, 0)
+
+[node name="Floor" type="Node3D" parent="." unique_id=7342136 groups=["navigation_mesh_source_group"]]
+
+[node name="SM_Floor_04_A53" parent="Floor" unique_id=1466086279 instance=ExtResource("55_6o0ha")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9999999, 0, 0)
+
+[node name="SM_Floor_04_A54" parent="Floor" unique_id=1321099615 instance=ExtResource("55_6o0ha")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, 0)
+
+[node name="SM_Floor_04_A153" parent="Floor" unique_id=1690248583 groups=["navigation_mesh_source_group"] instance=ExtResource("65_1ednm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0000001, 0, 0)
+
+[node name="SM_Floor_04_A154" parent="Floor" unique_id=1190378939 groups=["navigation_mesh_source_group"] instance=ExtResource("65_1ednm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+
+[node name="Ceiling" type="Node3D" parent="." unique_id=35567975]
+
+[node name="SM_Ceiling_Wall_01_173" parent="Ceiling" unique_id=148294570 instance=ExtResource("72_4ei5p")]
+transform = Transform3D(4.371139e-08, 8.742278e-08, 1, 3.821371e-15, -1, 8.742278e-08, 1, 0, -4.371139e-08, -1.325, 3.9, 0)
+
+[node name="SM_Ceiling_Wall_01_303" parent="Ceiling" unique_id=1715778596 instance=ExtResource("78_lh2m2")]
+transform = Transform3D(4.371139e-08, 8.742278e-08, 1, 3.821371e-15, -1, 8.742278e-08, 1, 0, -4.371139e-08, 0.65, 3.9, 0)
+
+[node name="SM_Ceiling_Wall_01_193" parent="Ceiling" unique_id=500276797 instance=ExtResource("71_kj6u7")]
+transform = Transform3D(4.371139e-08, -8.742278e-08, 1, -3.821371e-15, -1, -8.742278e-08, 1, 0, -4.371139e-08, 2.65, 3.95, 0)
+
+[node name="Lamp" type="Node3D" parent="Ceiling" unique_id=1346127905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0, 0)
+
+[node name="Light1" parent="Ceiling/Lamp" unique_id=100329631 instance=ExtResource("74_hg2dn")]
+transform = Transform3D(4.371139e-08, -3.821371e-15, 1, -8.742278e-08, -1, 0, 1, -8.742278e-08, -4.371139e-08, 0.3, 3.9, 1.3769989)
+
+[node name="Light4" parent="Ceiling/Lamp" unique_id=700812172 instance=ExtResource("74_hg2dn")]
+transform = Transform3D(4.371139e-08, -3.821371e-15, 1, -8.742278e-08, -1, 0, 1, -8.742278e-08, -4.371139e-08, 1, 3.9, 1.3769989)
+
+[node name="Light2" parent="Ceiling/Lamp" unique_id=1840300405 instance=ExtResource("75_d4gvp")]
+transform = Transform3D(-4.371139e-08, -8.742278e-08, -1, 0, -1, 8.742278e-08, -1, 3.821371e-15, 4.371139e-08, 0.19797322, 3.9, -0.5649376)
+
+[node name="Light3" parent="Ceiling/Lamp" unique_id=902870064 instance=ExtResource("75_d4gvp")]
+transform = Transform3D(-4.371139e-08, -8.742278e-08, -1, 0, -1, 8.742278e-08, -1, 3.821371e-15, 4.371139e-08, 0.89797324, 3.9, -0.5649376)
+
+[node name="Pillar" type="Node3D" parent="." unique_id=1966210975]
+
+[node name="SM_Pillar_73" parent="Pillar" unique_id=26411926 instance=ExtResource("70_dcm76")]
+transform = Transform3D(-0.3420201, 0, 0.93969256, 0, 1, 0, -0.93969256, 0, -0.3420201, -2.304, 0, -1.7999992)
+
+[node name="SM_Pillar_74" parent="Pillar" unique_id=2095321959 instance=ExtResource("70_dcm76")]
+transform = Transform3D(0.34202012, 0, -0.9396925, 0, 1, 0, 0.9396925, 0, 0.34202012, 2.5, 0, -1.7999992)
+
+[node name="SM_Pillar_75" parent="Pillar" unique_id=273060994 instance=ExtResource("70_dcm76")]
+transform = Transform3D(0.34202012, 0, -0.9396925, 0, 1, 0, 0.9396925, 0, 0.34202012, 2.5, 0, 1.7999992)
+
+[node name="SM_Pillar_76" parent="Pillar" unique_id=2105929415 instance=ExtResource("70_dcm76")]
+transform = Transform3D(-0.3420201, 0, 0.9396925, 0, 1, 0, -0.9396925, 0, -0.3420201, -2.3, 0, 1.7999992)

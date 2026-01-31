@@ -12,9 +12,11 @@ const REGEN_PER_SECOND = 5.0
 @export var player_camera: Camera3D = null
 @export var facehugger_collider: CollisionShape3D = null
 @export var red_screen_edges_ui: ColorRect = null
+@export var game_manager: Node3D = null
 
 var previous_host_character: CrewMember = null
 var health = MAX_HEALTH
+var is_alive: bool = true
 var force_detach: bool = false
 
 # Task mode variables
@@ -22,6 +24,14 @@ var movement_disabled: bool = false
 
 # Alert signal
 signal alert_player_position(player_position: Vector3)
+
+func die() -> void:
+	if is_alive:
+		is_alive = false
+		if game_manager:
+			game_manager.player_has_died()
+		else:
+			print("WARN: Player died, but couldn't find a GameManager to handle it")
 
 func take_over_host(new_host: CrewMember):
 	assert(new_host)
@@ -96,7 +106,8 @@ func _physics_process(delta: float) -> void:
 		health = MAX_HEALTH
 	
 	if health < 0:
-		print("DEAD")  # TODO game manager
+		health = 0
+		die()
 	var normalized_health = clamp(1.0 - (health / MAX_HEALTH), 0, 1)
 	red_screen_edges_ui.material.set("shader_parameter/vignette_intensity", normalized_health)
 

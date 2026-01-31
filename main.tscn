@@ -41,6 +41,7 @@ shader_parameter/edge_softness = 0.0070000003325
 
 [sub_resource type="SystemFont" id="SystemFont_272bh"]
 font_names = PackedStringArray("P052")
+subpixel_positioning = 0
 
 [sub_resource type="LabelSettings" id="LabelSettings_5vw27"]
 font = SubResource("SystemFont_272bh")
@@ -96,11 +97,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.39891, 3.151163, 28.36214)
 [node name="9" parent="Crew" unique_id=1898410609 instance=ExtResource("2_0xm2m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.39891, 3.151163, 48.282722)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1807624825]
+[node name="SkillCheckCanvasLayer" type="CanvasLayer" parent="." unique_id=1807624825]
 visible = false
 script = ExtResource("3_1bvp3")
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1911818738]
+[node name="ColorRect" type="ColorRect" parent="SkillCheckCanvasLayer" unique_id=1911818738]
 material = SubResource("ShaderMaterial_1bvp3")
 anchors_preset = 7
 anchor_left = 0.5
@@ -122,10 +123,11 @@ game_manager = NodePath("../GameManager")
 [node name="Task Area" parent="." unique_id=763477906 instance=ExtResource("6_272bh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.814232, 1.4769665, -4.6680737)
 
-[node name="GameManager" type="Node3D" parent="." unique_id=21319148 node_paths=PackedStringArray("you_died_screen")]
+[node name="GameManager" type="Node3D" parent="." unique_id=21319148 node_paths=PackedStringArray("you_died_screen", "skill_check_canvas_layer")]
 unique_name_in_owner = true
 script = ExtResource("7_272bh")
 you_died_screen = NodePath("YouDiedScreen")
+skill_check_canvas_layer = NodePath("../SkillCheckCanvasLayer")
 
 [node name="YouDiedScreen" type="CanvasLayer" parent="GameManager" unique_id=1705867021]
 visible = false

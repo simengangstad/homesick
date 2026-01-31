@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://d1u2lygnau0nt"]
+[gd_scene format=3 uid="uid://ctlp6c0jtjcnl"]
 
-[ext_resource type="Script" uid="uid://dlk3lcfklq15x" path="res://scripts/task.gd" id="1_8rpyb"]
+[ext_resource type="Script" path="res://scripts/task.gd" id="1_8rpyb"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8rpyb"]
 

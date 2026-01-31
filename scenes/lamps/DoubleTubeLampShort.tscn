@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bmek8ymtdrfiu"]
+
+[ext_resource type="PackedScene" uid="uid://cmywhsbc85loy" path="res://Assets/Sci-Fi corridor/SM_Lamp_06_B5.gltf" id="1_14x3b"]
+
+[node name="Light1" type="Node3D" unique_id=254448035]
+
+[node name="SM_Lamp_06_B52" parent="." unique_id=1222642307 instance=ExtResource("1_14x3b")]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=176556155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4901161e-08, 0.10009368, 0.0897404)
+light_energy = 0.03
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.0
+light_size = 5.0
+omni_range = 1.0
+
+[node name="OmniLight3D8" type="OmniLight3D" parent="." unique_id=536446774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4901161e-08, 0.10009368, -0.08719542)
+light_energy = 0.03
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.0
+light_size = 5.0
+omni_range = 1.0

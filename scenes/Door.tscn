@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://bx37kmpqxnqai"]
+
+[ext_resource type="Script" uid="uid://t61d708bdfq2" path="res://scripts/door.gd" id="1_y7q0m"]
+[ext_resource type="PackedScene" uid="uid://cu8ngy3d6fgvf" path="res://Assets/Sci-Fi corridor/SM_Door_03_A.gltf" id="121_eh0n0"]
+[ext_resource type="PackedScene" uid="uid://dh1hj4rcodetk" path="res://Assets/Sci-Fi corridor/SM_Door_03_B.gltf" id="122_1vpll"]
+[ext_resource type="PackedScene" uid="uid://b4hptdhovwcxr" path="res://Assets/Sci-Fi corridor/SM_Door_03_C.gltf" id="123_4o441"]
+[ext_resource type="PackedScene" uid="uid://crva1clorsef5" path="res://Assets/Sci-Fi corridor/SM_Door_03_D.gltf" id="124_8e3nv"]
+[ext_resource type="PackedScene" uid="uid://ip38opil5f1a" path="res://Assets/Sci-Fi corridor/SM_Door_03_E.gltf" id="125_5nhub"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y7q0m"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_y7q0m"]
+vertices = PackedVector3Array(-1, 0.5, -1.45, -1, 0.5, 1.55, 1, 0.5, 1.55, 1, 0.5, -1.45)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+
+[sub_resource type="BoxMesh" id="BoxMesh_y7q0m"]
+
+[node name="Door" type="Node3D" unique_id=805101939]
+script = ExtResource("1_y7q0m")
+
+[node name="RightDoor" parent="." unique_id=382800534 instance=ExtResource("122_1vpll")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.685755e-08, 0, 0)
+
+[node name="LeftDoor" parent="." unique_id=1353069622 instance=ExtResource("123_4o441")]
+
+[node name="SM_Door_03_D2" parent="." unique_id=2056910265 instance=ExtResource("124_8e3nv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0000005, 0, 0)
+
+[node name="SM_Door_03_D3" parent="." unique_id=749703419 instance=ExtResource("124_8e3nv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9999995, 0, 0)
+
+[node name="SM_Door_03_E2" parent="." unique_id=643736582 instance=ExtResource("125_5nhub")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="SM_Door_03_E3" parent="." unique_id=352578614 instance=ExtResource("125_5nhub")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.0000002, 0, 0)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=543501880]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1735127257]
+unique_name_in_owner = true
+transform = Transform3D(3.2, 0, 0, 0, 3.2, 0, 0, 0, 3.2, 0, 0.2, -0.2)
+shape = SubResource("BoxShape3D_y7q0m")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=2109311518]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19281507, 0)
+navigation_mesh = SubResource("NavigationMesh_y7q0m")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D" unique_id=455790114]
+transform = Transform3D(3, 0, 0, 0, 0, 0, 0, 0, 3.9, 0, 0, 0)
+transparency = 1.0
+mesh = SubResource("BoxMesh_y7q0m")
+
+[node name="Frame" parent="." unique_id=382380267 groups=["navigation_mesh_source_group"] instance=ExtResource("121_eh0n0")]
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

@@ -1,0 +1,569 @@
+[gd_scene format=3 uid="uid://dq7d2pqqwq804"]
+
+[ext_resource type="PackedScene" uid="uid://v133kuqbsldy" path="res://Assets/Sci-Fi corridor/SM_Gas.gltf" id="1_7jof5"]
+[ext_resource type="PackedScene" uid="uid://dl8pokmgpp2ta" path="res://Assets/Sci-Fi corridor/SM_Wall_01.gltf" id="2_3yfw0"]
+[ext_resource type="PackedScene" uid="uid://c8yd5lxqf0sxb" path="res://Assets/Sci-Fi corridor/SM_Wall_01_Pipe.gltf" id="3_06ygr"]
+[ext_resource type="PackedScene" uid="uid://c4kqjxe4dhwdj" path="res://Assets/Sci-Fi corridor/SM_Wall_02.gltf" id="4_e1muf"]
+[ext_resource type="PackedScene" uid="uid://cs4q3qlmg7v0g" path="res://Assets/Sci-Fi corridor/SM_Wall_03.gltf" id="5_nlj36"]
+[ext_resource type="PackedScene" uid="uid://dykb16sxwnc3x" path="res://Assets/Sci-Fi corridor/SM_Wall_4.gltf" id="6_un0e4"]
+[ext_resource type="PackedScene" uid="uid://ba3j76vq0xbjt" path="res://Assets/Sci-Fi corridor/SM_Wall_05.gltf" id="7_xf4u3"]
+[ext_resource type="PackedScene" uid="uid://cbt23awtg21up" path="res://Assets/Sci-Fi corridor/SM_Wall_5.gltf" id="8_4psyd"]
+[ext_resource type="PackedScene" uid="uid://yrhhcfxidcbb" path="res://Assets/Sci-Fi corridor/SM_Wall_6.gltf" id="9_g14qy"]
+[ext_resource type="PackedScene" uid="uid://bvsvquypvit1u" path="res://Assets/Sci-Fi corridor/SM_Wall_7.gltf" id="10_7d33m"]
+[ext_resource type="PackedScene" uid="uid://cf65wn87k3mxg" path="res://Assets/Sci-Fi corridor/SM_Wall_8.gltf" id="11_4l6kg"]
+[ext_resource type="PackedScene" uid="uid://c6twmmfhlk8wx" path="res://Assets/Sci-Fi corridor/SM_Wall_08_A_01_2m2.gltf" id="12_7mwj5"]
+[ext_resource type="PackedScene" uid="uid://hduwd3fbe52d" path="res://Assets/Sci-Fi corridor/SM_Wall_08_A_01_2m3.gltf" id="13_jsfs4"]
+[ext_resource type="PackedScene" uid="uid://cxohkhnrdvxi0" path="res://Assets/Sci-Fi corridor/SM_Wall_08_A_01_2m4.gltf" id="14_rqwst"]
+[ext_resource type="PackedScene" uid="uid://hrwwwnlwus2t" path="res://Assets/Sci-Fi corridor/SM_Wall_08_A_01_2m5.gltf" id="15_obbcg"]
+[ext_resource type="PackedScene" uid="uid://mkciprin0dil" path="res://Assets/Sci-Fi corridor/SM_Wall_08_A_01_2m6.gltf" id="16_o08ti"]
+[ext_resource type="PackedScene" uid="uid://8lcih1yodpc0" path="res://Assets/Sci-Fi corridor/SM_Wall_08_A_01_2m7.gltf" id="17_610kc"]
+[ext_resource type="PackedScene" uid="uid://ogdot83skoim" path="res://Assets/Sci-Fi corridor/SM_Wall_08_A_01_2m.gltf" id="18_y7l3o"]
+[ext_resource type="PackedScene" uid="uid://bsg0tlbwbqpxy" path="res://Assets/Sci-Fi corridor/SM_Wall_9.gltf" id="19_gs8th"]
+[ext_resource type="PackedScene" uid="uid://4aeb8o5tat8n" path="res://Assets/Sci-Fi corridor/SM_Wall_10.gltf" id="20_k8rm8"]
+[ext_resource type="PackedScene" uid="uid://dj8au51af0y7g" path="res://Assets/Sci-Fi corridor/SM_Wall_11.gltf" id="21_aj3i0"]
+[ext_resource type="PackedScene" uid="uid://b8be4il1rietg" path="res://Assets/Sci-Fi corridor/SM_Pipe_01_A2.gltf" id="22_kj1tr"]
+[ext_resource type="PackedScene" uid="uid://cb82aujcsbu4m" path="res://Assets/Sci-Fi corridor/SM_Pipe_01_A3.gltf" id="23_4spsf"]
+[ext_resource type="PackedScene" uid="uid://d0xo45liov7nt" path="res://Assets/Sci-Fi corridor/SM_Pipe_01_A4.gltf" id="24_tiqsh"]
+[ext_resource type="PackedScene" uid="uid://770khrxsui8t" path="res://Assets/Sci-Fi corridor/SM_Pipe_01_A5.gltf" id="25_iwu2e"]
+[ext_resource type="PackedScene" uid="uid://jw3lyg8hgqyl" path="res://Assets/Sci-Fi corridor/SM_Pipe_01_A6.gltf" id="26_bk3ma"]
+[ext_resource type="PackedScene" uid="uid://dlkwt51wk85ym" path="res://Assets/Sci-Fi corridor/SM_Pipe_01_A7.gltf" id="27_hfcka"]
+[ext_resource type="PackedScene" uid="uid://bfls1gve4ierc" path="res://Assets/Sci-Fi corridor/SM_Pipe_01_A8.gltf" id="28_h0hos"]
+[ext_resource type="PackedScene" uid="uid://dfqcm6uxeusbu" path="res://Assets/Sci-Fi corridor/SM_Pipe_01_A9.gltf" id="29_0ttrw"]
+[ext_resource type="PackedScene" uid="uid://30udiwovaf2k" path="res://Assets/Sci-Fi corridor/SM_Pipe_01_A10.gltf" id="30_78dcv"]
+[ext_resource type="PackedScene" uid="uid://d08nssvp1t21" path="res://Assets/Sci-Fi corridor/SM_Pipe_01_A11.gltf" id="31_iqqm4"]
+[ext_resource type="PackedScene" uid="uid://cylyhvtdbagx3" path="res://Assets/Sci-Fi corridor/SM_Pipe_01_A12.gltf" id="32_vs5nt"]
+[ext_resource type="PackedScene" uid="uid://cftahq2gnk6u" path="res://Assets/Sci-Fi corridor/SM_Pipe_01_A13.gltf" id="33_ddwba"]
+[ext_resource type="PackedScene" uid="uid://o7ei4lyy5734" path="res://Assets/Sci-Fi corridor/SM_Pipe_01_A14.gltf" id="34_5v7tm"]
+[ext_resource type="PackedScene" uid="uid://crpyuifplavo4" path="res://Assets/Sci-Fi corridor/SM_Pipe_01_A15.gltf" id="35_uc7tq"]
+[ext_resource type="PackedScene" uid="uid://cu4qbrs26eelr" path="res://Assets/Sci-Fi corridor/SM_Pipe_01_A16.gltf" id="36_lnav5"]
+[ext_resource type="PackedScene" uid="uid://bmd2h35sdvenl" path="res://Assets/Sci-Fi corridor/SM_Pipe_01_A17.gltf" id="37_o1qkg"]
+[ext_resource type="PackedScene" uid="uid://ye00d21ge5ri" path="res://Assets/Sci-Fi corridor/SM_Pipe_01_A18.gltf" id="38_fqdoy"]
+[ext_resource type="PackedScene" uid="uid://dfp6iwyrcm6n3" path="res://Assets/Sci-Fi corridor/SM_Pipe_01_A19.gltf" id="39_eral1"]
+[ext_resource type="PackedScene" uid="uid://umg307c7rh7j" path="res://Assets/Sci-Fi corridor/SM_Pipe_01_A.gltf" id="40_igtb4"]
+[ext_resource type="PackedScene" uid="uid://dt5a60sjnfx0n" path="res://Assets/Sci-Fi corridor/SM_Lamp_06_B2.gltf" id="41_uch12"]
+[ext_resource type="PackedScene" uid="uid://gwjuwfn3i45i" path="res://Assets/Sci-Fi corridor/SM_Lamp_06_B3.gltf" id="42_35xbj"]
+[ext_resource type="PackedScene" uid="uid://bs67sgjj06y2j" path="res://Assets/Sci-Fi corridor/SM_Lamp_06_B4.gltf" id="43_tpy5v"]
+[ext_resource type="PackedScene" uid="uid://n0qwil4ngsy7" path="res://Assets/Sci-Fi corridor/SM_Lamp_06_B6.gltf" id="44_2psbr"]
+[ext_resource type="PackedScene" uid="uid://ban7vsofqu3yn" path="res://Assets/Sci-Fi corridor/SM_Lamp_06_B7.gltf" id="45_mut7c"]
+[ext_resource type="PackedScene" uid="uid://tuoxpp28f2hb" path="res://Assets/Sci-Fi corridor/SM_Lamp_06_B8.gltf" id="46_yxsgn"]
+[ext_resource type="PackedScene" uid="uid://ct2rhckla2ixp" path="res://Assets/Sci-Fi corridor/SM_Lamp_06_B9.gltf" id="47_apdja"]
+[ext_resource type="PackedScene" uid="uid://s087pxpyhun5" path="res://Assets/Sci-Fi corridor/SM_Lamp_06_B10.gltf" id="48_hui50"]
+[ext_resource type="PackedScene" uid="uid://bx8mfjsprt83n" path="res://Assets/Sci-Fi corridor/SM_Lamp_06_B11.gltf" id="49_yjfsy"]
+[ext_resource type="PackedScene" uid="uid://cgjlcwwpmj1tb" path="res://Assets/Sci-Fi corridor/SM_Lamp_06_B12.gltf" id="50_pu07v"]
+[ext_resource type="PackedScene" uid="uid://bhbtjdyh254o2" path="res://Assets/Sci-Fi corridor/SM_Lamp_06_B.gltf" id="51_faya5"]
+[ext_resource type="PackedScene" uid="uid://3e8gimucp1l2" path="res://Assets/Sci-Fi corridor/SM_Floor_04_A2.gltf" id="52_mp67o"]
+[ext_resource type="PackedScene" uid="uid://dk8t62thwaxy1" path="res://Assets/Sci-Fi corridor/SM_Floor_04_A3.gltf" id="53_vjmsv"]
+[ext_resource type="PackedScene" uid="uid://c7u8rl8ltc65h" path="res://Assets/Sci-Fi corridor/SM_Floor_04_A4.gltf" id="54_572mv"]
+[ext_resource type="PackedScene" uid="uid://dkprb6xlfwmbw" path="res://Assets/Sci-Fi corridor/SM_Floor_04_A5.gltf" id="55_min12"]
+[ext_resource type="PackedScene" uid="uid://0f4nx6tpoeag" path="res://Assets/Sci-Fi corridor/SM_Floor_04_A6.gltf" id="56_cn1q4"]
+[ext_resource type="PackedScene" uid="uid://kcsntyeuebva" path="res://Assets/Sci-Fi corridor/SM_Floor_04_A7.gltf" id="57_56wlj"]
+[ext_resource type="PackedScene" uid="uid://bi60af4y50x8b" path="res://Assets/Sci-Fi corridor/SM_Floor_04_A8.gltf" id="58_f2y1s"]
+[ext_resource type="PackedScene" uid="uid://dxuqa4xvteoh1" path="res://Assets/Sci-Fi corridor/SM_Floor_04_A9.gltf" id="59_i7eyc"]
+[ext_resource type="PackedScene" uid="uid://w8mhkibqye4t" path="res://Assets/Sci-Fi corridor/SM_Floor_04_A10.gltf" id="60_bjsl0"]
+[ext_resource type="PackedScene" uid="uid://c288q5cj3hkgb" path="res://Assets/Sci-Fi corridor/SM_Floor_04_A11.gltf" id="61_pnltn"]
+[ext_resource type="PackedScene" uid="uid://dxpx4nxtne74d" path="res://Assets/Sci-Fi corridor/SM_Floor_04_A12.gltf" id="62_mi7ga"]
+[ext_resource type="PackedScene" uid="uid://bsucsmwyeu1ep" path="res://Assets/Sci-Fi corridor/SM_Floor_04_A13.gltf" id="63_mcf3j"]
+[ext_resource type="PackedScene" uid="uid://cjlqfmfjvxvda" path="res://Assets/Sci-Fi corridor/SM_Floor_04_A14.gltf" id="64_pqd0c"]
+[ext_resource type="PackedScene" uid="uid://rmyta32rrrc" path="res://Assets/Sci-Fi corridor/SM_Floor_04_A15.gltf" id="65_432hj"]
+[ext_resource type="PackedScene" uid="uid://cn2bteapnkdwc" path="res://Assets/Sci-Fi corridor/SM_Floor_04_A16.gltf" id="66_grvdn"]
+[ext_resource type="PackedScene" uid="uid://crsn5vmk3qjnm" path="res://Assets/Sci-Fi corridor/SM_Floor_04_A17.gltf" id="67_rbnks"]
+[ext_resource type="PackedScene" uid="uid://fr6m6t0cpwdg" path="res://Assets/Sci-Fi corridor/SM_Floor_04_A18.gltf" id="68_jmxqx"]
+[ext_resource type="PackedScene" uid="uid://cfr0eeyd0tpbf" path="res://Assets/Sci-Fi corridor/SM_Floor_04_A.gltf" id="69_x1fk4"]
+[ext_resource type="PackedScene" uid="uid://75vmc4svikbu" path="res://Assets/Sci-Fi corridor/SM_Pillar_7.gltf" id="70_s7x3i"]
+[ext_resource type="PackedScene" uid="uid://db5sa22bdksfg" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_19.gltf" id="71_l2ahc"]
+[ext_resource type="PackedScene" uid="uid://dwry0uvrp8blb" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_17.gltf" id="72_gu0y5"]
+[ext_resource type="PackedScene" uid="uid://ccpqlagsr06s3" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_28.gltf" id="73_cmrmq"]
+[ext_resource type="PackedScene" uid="uid://dqcfi2p0x2xdx" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_9.gltf" id="76_ngk0y"]
+[ext_resource type="PackedScene" uid="uid://cnq5ipqnl85x6" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_25.gltf" id="77_tsfx8"]
+[ext_resource type="PackedScene" uid="uid://d3l6e66vqoswk" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_30.gltf" id="78_e6im3"]
+[ext_resource type="PackedScene" uid="uid://ba0kwgeobw32t" path="res://Assets/Sci-Fi corridor/SM_Pillar_3.gltf" id="79_j35xs"]
+[ext_resource type="PackedScene" uid="uid://rilsqovoqrvg" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_18.gltf" id="80_ok2nr"]
+[ext_resource type="PackedScene" uid="uid://cm4u16bpv8ntp" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_23.gltf" id="81_i3asw"]
+[ext_resource type="PackedScene" uid="uid://fh8bwe60l2mg" path="res://Assets/Sci-Fi corridor/SM_Pillar_4.gltf" id="83_s5xt7"]
+[ext_resource type="PackedScene" uid="uid://17pqiv5q27c3" path="res://Assets/Sci-Fi corridor/SM_Pillar_01.gltf" id="84_31akt"]
+[ext_resource type="PackedScene" uid="uid://6fp4qn3ge2eu" path="res://Assets/Sci-Fi corridor/SM_Pillar_2.gltf" id="85_cjkb7"]
+[ext_resource type="PackedScene" uid="uid://mj8o7thikoy0" path="res://Assets/Sci-Fi corridor/SM_Pillar_5.gltf" id="86_o6j6b"]
+[ext_resource type="PackedScene" uid="uid://ccmokie15m4o6" path="res://Assets/Sci-Fi corridor/SM_Pillar_6.gltf" id="87_siagj"]
+[ext_resource type="PackedScene" uid="uid://dbsiapc1do0qa" path="res://Assets/Sci-Fi corridor/SM_Ceiling_03_G_A2.gltf" id="88_dyboa"]
+[ext_resource type="PackedScene" uid="uid://dcufhotkwsiox" path="res://Assets/Sci-Fi corridor/SM_Ceiling_03_G_A.gltf" id="89_qf0du"]
+[ext_resource type="PackedScene" uid="uid://cv8i1s41v78it" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_07.gltf" id="90_pu37r"]
+[ext_resource type="PackedScene" uid="uid://3iw8y44tx20c" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_8.gltf" id="91_y5f4j"]
+[ext_resource type="PackedScene" uid="uid://ctooc57oyu4vl" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_10.gltf" id="92_sw04f"]
+[ext_resource type="PackedScene" uid="uid://lm6j724b2egp" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_11.gltf" id="93_aivar"]
+[ext_resource type="PackedScene" uid="uid://gvru85rokhkq" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_12.gltf" id="94_acrtf"]
+[ext_resource type="PackedScene" uid="uid://fy0ggt7pm80c" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_13.gltf" id="95_wf1m6"]
+[ext_resource type="PackedScene" uid="uid://c440yrps4876u" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_14.gltf" id="96_qx5vd"]
+[ext_resource type="PackedScene" uid="uid://dsw76u242yyn3" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_15.gltf" id="97_u72j2"]
+[ext_resource type="PackedScene" uid="uid://chop6mrrxg5md" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_16.gltf" id="98_7s3es"]
+[ext_resource type="PackedScene" uid="uid://sms1shiithhj" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_20.gltf" id="99_w8qln"]
+[ext_resource type="PackedScene" uid="uid://b3fcto0bk4t2l" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_21.gltf" id="100_d2dv6"]
+[ext_resource type="PackedScene" uid="uid://cjp8mqnkkhesx" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_22.gltf" id="101_6l7hm"]
+[ext_resource type="PackedScene" uid="uid://btergx01jfpmc" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_24.gltf" id="102_2gdr0"]
+[ext_resource type="PackedScene" uid="uid://ca1byuay2rie" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_26.gltf" id="103_3ir3l"]
+[ext_resource type="PackedScene" uid="uid://3l2at0nbnkyi" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_27.gltf" id="104_voytn"]
+[ext_resource type="PackedScene" uid="uid://bl5s7wr25acv1" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_29.gltf" id="105_fh6v6"]
+[ext_resource type="PackedScene" uid="uid://c45p0go5j8jsm" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_31.gltf" id="106_vv17d"]
+[ext_resource type="PackedScene" uid="uid://dk5cldw54ps5n" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_32.gltf" id="107_v2alp"]
+[ext_resource type="PackedScene" uid="uid://rmtlsoeot1t2" path="res://Assets/Sci-Fi corridor/SM_Door_01_A.gltf" id="108_610kc"]
+[ext_resource type="PackedScene" uid="uid://btblnugwk7xpe" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_33.gltf" id="108_e7tsn"]
+[ext_resource type="PackedScene" uid="uid://blvmg5ubojwq5" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_34.gltf" id="109_skrwp"]
+[ext_resource type="PackedScene" uid="uid://bmlqyscjdajal" path="res://Assets/Sci-Fi corridor/SM_Door_01_B.gltf" id="109_y7l3o"]
+[ext_resource type="PackedScene" uid="uid://cf85l8bgx3yu0" path="res://Assets/Sci-Fi corridor/SM_Door_01_C.gltf" id="110_gs8th"]
+[ext_resource type="PackedScene" uid="uid://cmqu0pf2v3743" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_35.gltf" id="110_x7kef"]
+[ext_resource type="PackedScene" uid="uid://bfwedjso708ju" path="res://Assets/Sci-Fi corridor/SM_Door_01_D.gltf" id="111_k8rm8"]
+[ext_resource type="PackedScene" uid="uid://kagx1kixsfx1" path="res://Assets/Sci-Fi corridor/SM_Door_01_E.gltf" id="112_aj3i0"]
+[ext_resource type="PackedScene" uid="uid://cdfbjll2u2pxl" path="res://Assets/Sci-Fi corridor/SM_Door_01_light_F.gltf" id="113_kj1tr"]
+[ext_resource type="PackedScene" uid="uid://blaco7tlgmg7f" path="res://Assets/Sci-Fi corridor/SM_Door_02_A.gltf" id="114_4spsf"]
+[ext_resource type="PackedScene" uid="uid://cbabajqbamxj0" path="res://Assets/Sci-Fi corridor/SM_Door_02_B.gltf" id="115_tiqsh"]
+[ext_resource type="PackedScene" uid="uid://u6pf0vea15ce" path="res://Assets/Sci-Fi corridor/SM_Door_02_C.gltf" id="116_iwu2e"]
+[ext_resource type="PackedScene" uid="uid://5bq3qb445yig" path="res://Assets/Sci-Fi corridor/SM_Door_02_D.gltf" id="117_bk3ma"]
+[ext_resource type="PackedScene" uid="uid://11f6xlvpj4l6" path="res://Assets/Sci-Fi corridor/SM_Door_02_E.gltf" id="118_hfcka"]
+[ext_resource type="PackedScene" uid="uid://bwr37tqus0q3i" path="res://Assets/Sci-Fi corridor/SM_Door_02_Glass_F.gltf" id="119_h0hos"]
+[ext_resource type="PackedScene" uid="uid://bpwjoamvoxhnd" path="res://Assets/Sci-Fi corridor/SM_Door_02_Glass_G.gltf" id="120_0ttrw"]
+[ext_resource type="PackedScene" uid="uid://cu8ngy3d6fgvf" path="res://Assets/Sci-Fi corridor/SM_Door_03_A.gltf" id="121_78dcv"]
+[ext_resource type="PackedScene" uid="uid://dh1hj4rcodetk" path="res://Assets/Sci-Fi corridor/SM_Door_03_B.gltf" id="122_iqqm4"]
+[ext_resource type="PackedScene" uid="uid://b4hptdhovwcxr" path="res://Assets/Sci-Fi corridor/SM_Door_03_C.gltf" id="123_vs5nt"]
+[ext_resource type="PackedScene" uid="uid://crva1clorsef5" path="res://Assets/Sci-Fi corridor/SM_Door_03_D.gltf" id="124_ddwba"]
+[ext_resource type="PackedScene" uid="uid://ip38opil5f1a" path="res://Assets/Sci-Fi corridor/SM_Door_03_E.gltf" id="125_5v7tm"]
+[ext_resource type="PackedScene" uid="uid://d1vds0adguwxr" path="res://Assets/Sci-Fi corridor/SM_Door_03_F.gltf" id="126_uc7tq"]
+
+[node name="Root" type="Node3D" unique_id=805101939]
+
+[node name="SM_Gas2" parent="." unique_id=1829665904 instance=ExtResource("1_7jof5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.871883, 0, 1.9512432)
+
+[node name="Walls" type="Node3D" parent="." unique_id=348146899]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.248184, 0, -40.40956)
+
+[node name="SM_Wall_012" parent="Walls" unique_id=2090842395 instance=ExtResource("2_3yfw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8298388, 0, 2.3399315)
+
+[node name="SM_Wall_01_Pipe2" parent="Walls" unique_id=1420356012 instance=ExtResource("3_06ygr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.595794, 0, 10.359283)
+
+[node name="SM_Wall_022" parent="Walls" unique_id=678661243 instance=ExtResource("4_e1muf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.065105, 0, -6.8031616)
+
+[node name="SM_Wall_032" parent="Walls" unique_id=1276518352 instance=ExtResource("5_nlj36")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.114779, 0, 4.935707)
+
+[node name="SM_Wall_42" parent="Walls" unique_id=696615582 instance=ExtResource("6_un0e4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.114779, 0, -2.2226295)
+
+[node name="SM_Wall_43" parent="Walls" unique_id=1227766563 instance=ExtResource("6_un0e4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.114779, 0, -2.2226295)
+
+[node name="SM_Wall_052" parent="Walls" unique_id=883646883 instance=ExtResource("7_xf4u3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.114779, 0, 1.9073486)
+
+[node name="SM_Wall_52" parent="Walls" unique_id=1849336628 instance=ExtResource("8_4psyd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.452058, 0, -6.8031616)
+
+[node name="SM_Wall_62" parent="Walls" unique_id=1289964836 instance=ExtResource("9_g14qy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.63553524, 0, 4.7698975)
+
+[node name="SM_Wall_72" parent="Walls" unique_id=259943901 instance=ExtResource("10_7d33m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4749403, 0, 0.73228073)
+
+[node name="SM_Wall_82" parent="Walls" unique_id=1475609438 instance=ExtResource("11_4l6kg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.052392, 0, 2.424076)
+
+[node name="SM_Wall_08_A_01_2m22" parent="Walls" unique_id=2010490479 instance=ExtResource("12_7mwj5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48096275, 0, -4.7747383)
+
+[node name="SM_Wall_08_A_01_2m32" parent="Walls" unique_id=1474114897 instance=ExtResource("13_jsfs4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.814047, 0, -0.5508766)
+
+[node name="SM_Wall_08_A_01_2m42" parent="Walls" unique_id=1600198760 instance=ExtResource("14_rqwst")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.114779, 0, -3.5185394)
+
+[node name="SM_Wall_08_A_01_2m52" parent="Walls" unique_id=339775363 instance=ExtResource("15_obbcg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.41277218, 0, -6.8031616)
+
+[node name="SM_Wall_08_A_01_2m62" parent="Walls" unique_id=518082222 instance=ExtResource("16_o08ti")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20336914, 0, -1.8033028)
+
+[node name="SM_Wall_08_A_01_2m72" parent="Walls" unique_id=1310808775 instance=ExtResource("17_610kc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.384595, 0, -2.9482918)
+
+[node name="SM_Wall_08_A_01_2m2" parent="Walls" unique_id=134925108 instance=ExtResource("18_y7l3o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.231257, 0, -6.8031616)
+
+[node name="SM_Wall_92" parent="Walls" unique_id=1917629985 instance=ExtResource("19_gs8th")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.512062, 0, -0.76766586)
+
+[node name="SM_Wall_102" parent="Walls" unique_id=866787805 instance=ExtResource("20_k8rm8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.114779, 0, 9.126059)
+
+[node name="SM_Wall_112" parent="Walls" unique_id=1912227992 instance=ExtResource("21_aj3i0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2458696, 0, 10.0329895)
+
+[node name="Pipes" type="Node3D" parent="." unique_id=64376927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.384437, 0, 0)
+
+[node name="SM_Pipe_01_A22" parent="Pipes" unique_id=1799086408 instance=ExtResource("22_kj1tr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.84926, 0, 0)
+
+[node name="SM_Pipe_01_A32" parent="Pipes" unique_id=1318035281 instance=ExtResource("23_4spsf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.84926, 0, 0)
+
+[node name="SM_Pipe_01_A42" parent="Pipes" unique_id=627480679 instance=ExtResource("24_tiqsh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.84926, 0, 0)
+
+[node name="SM_Pipe_01_A52" parent="Pipes" unique_id=1295654743 instance=ExtResource("25_iwu2e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.84926, 0, 0)
+
+[node name="SM_Pipe_01_A62" parent="Pipes" unique_id=1438974475 instance=ExtResource("26_bk3ma")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.84926, 0, 0)
+
+[node name="SM_Pipe_01_A72" parent="Pipes" unique_id=1770926957 instance=ExtResource("27_hfcka")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.84926, 0, 0)
+
+[node name="SM_Pipe_01_A82" parent="Pipes" unique_id=1169333552 instance=ExtResource("28_h0hos")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.84926, 0, 0)
+
+[node name="SM_Pipe_01_A92" parent="Pipes" unique_id=674859704 instance=ExtResource("29_0ttrw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.84926, 0, 0)
+
+[node name="SM_Pipe_01_A102" parent="Pipes" unique_id=832878898 instance=ExtResource("30_78dcv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.84926, 0, 0)
+
+[node name="SM_Pipe_01_A112" parent="Pipes" unique_id=1781409580 instance=ExtResource("31_iqqm4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.84926, 0, 0)
+
+[node name="SM_Pipe_01_A122" parent="Pipes" unique_id=1933343877 instance=ExtResource("32_vs5nt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.84926, 0, 0)
+
+[node name="SM_Pipe_01_A132" parent="Pipes" unique_id=442566242 instance=ExtResource("33_ddwba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.84926, 0, 0)
+
+[node name="SM_Pipe_01_A142" parent="Pipes" unique_id=1608847643 instance=ExtResource("34_5v7tm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.84926, 0, 0)
+
+[node name="SM_Pipe_01_A152" parent="Pipes" unique_id=68912233 instance=ExtResource("35_uc7tq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.84926, 0, 0)
+
+[node name="SM_Pipe_01_A162" parent="Pipes" unique_id=214911457 instance=ExtResource("36_lnav5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.84926, 0, 0)
+
+[node name="SM_Pipe_01_A172" parent="Pipes" unique_id=1767346083 instance=ExtResource("37_o1qkg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.84926, 0, 0)
+
+[node name="SM_Pipe_01_A182" parent="Pipes" unique_id=1320719104 instance=ExtResource("38_fqdoy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.84926, 0, 0)
+
+[node name="SM_Pipe_01_A192" parent="Pipes" unique_id=262203798 instance=ExtResource("39_eral1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.84926, 0, 0)
+
+[node name="SM_Pipe_01_A2" parent="Pipes" unique_id=287187313 instance=ExtResource("40_igtb4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.84926, 0, 0)
+
+[node name="Lamps" type="Node3D" parent="." unique_id=188992695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.346933, 0, -19.374096)
+
+[node name="SM_Lamp_06_B22" parent="Lamps" unique_id=323207193 instance=ExtResource("41_uch12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2831955, 0, 0)
+
+[node name="SM_Lamp_06_B32" parent="Lamps" unique_id=1444256311 instance=ExtResource("42_35xbj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.831684)
+
+[node name="SM_Lamp_06_B42" parent="Lamps" unique_id=1887264665 instance=ExtResource("43_tpy5v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.6597157)
+
+[node name="SM_Lamp_06_B62" parent="Lamps" unique_id=2118603424 instance=ExtResource("44_2psbr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.9436932)
+
+[node name="SM_Lamp_06_B72" parent="Lamps" unique_id=1146099962 instance=ExtResource("45_mut7c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.083891, 0, 0)
+
+[node name="SM_Lamp_06_B82" parent="Lamps" unique_id=407556645 instance=ExtResource("46_yxsgn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2151947, 0, 0)
+
+[node name="SM_Lamp_06_B92" parent="Lamps" unique_id=1356553089 instance=ExtResource("47_apdja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.3956909)
+
+[node name="SM_Lamp_06_B102" parent="Lamps" unique_id=1792101388 instance=ExtResource("48_hui50")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.389061, 0, 0)
+
+[node name="SM_Lamp_06_B112" parent="Lamps" unique_id=1986156262 instance=ExtResource("49_yjfsy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.9735794)
+
+[node name="SM_Lamp_06_B122" parent="Lamps" unique_id=2140423337 instance=ExtResource("50_pu07v")]
+
+[node name="SM_Lamp_06_B2" parent="Lamps" unique_id=1891784194 instance=ExtResource("51_faya5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.846176)
+
+[node name="Floor" type="Node3D" parent="." unique_id=691793644]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.99971, 0, 0)
+
+[node name="SM_Floor_04_A22" parent="Floor" unique_id=1078543178 instance=ExtResource("52_mp67o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.531891, 0, -6.5398803)
+
+[node name="SM_Floor_04_A32" parent="Floor" unique_id=2117544721 instance=ExtResource("53_vjmsv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3654232, 0, 5.0420074)
+
+[node name="SM_Floor_04_A42" parent="Floor" unique_id=2120085754 instance=ExtResource("54_572mv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2436924, 0, 1.1783829)
+
+[node name="SM_Floor_04_A52" parent="Floor" unique_id=866875290 instance=ExtResource("55_min12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3654232, 0, -1.6594863)
+
+[node name="SM_Floor_04_A62" parent="Floor" unique_id=977375462 instance=ExtResource("56_cn1q4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3654232, 0, 2.458796)
+
+[node name="SM_Floor_04_A72" parent="Floor" unique_id=1949029520 instance=ExtResource("57_56wlj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3654232, 0, 2.458796)
+
+[node name="SM_Floor_04_A73" parent="Floor" unique_id=645771894 instance=ExtResource("57_56wlj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3654232, 0, 2.458796)
+
+[node name="SM_Floor_04_A82" parent="Floor" unique_id=1311616590 instance=ExtResource("58_f2y1s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4671383, 0, 2.458796)
+
+[node name="SM_Floor_04_A92" parent="Floor" unique_id=1375607084 instance=ExtResource("59_i7eyc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3654232, 0, 2.458796)
+
+[node name="SM_Floor_04_A102" parent="Floor" unique_id=1134804633 instance=ExtResource("60_bjsl0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4959965, 0, 2.458796)
+
+[node name="SM_Floor_04_A103" parent="Floor" unique_id=1023488743 instance=ExtResource("60_bjsl0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4959965, 0, 2.458796)
+
+[node name="SM_Floor_04_A112" parent="Floor" unique_id=1373496285 instance=ExtResource("61_pnltn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4567547, 0, 2.458796)
+
+[node name="SM_Floor_04_A122" parent="Floor" unique_id=1894535667 instance=ExtResource("62_mi7ga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.287136, 0, -2.1659284)
+
+[node name="SM_Floor_04_A132" parent="Floor" unique_id=296347259 instance=ExtResource("63_mcf3j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72211075, 0, -4.197453)
+
+[node name="SM_Floor_04_A142" parent="Floor" unique_id=1375422278 instance=ExtResource("64_pqd0c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.949995, 0, -2.0858254)
+
+[node name="SM_Floor_04_A152" parent="Floor" unique_id=1120428669 instance=ExtResource("65_432hj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1929398, 0, -0.3351717)
+
+[node name="SM_Floor_04_A162" parent="Floor" unique_id=887107707 instance=ExtResource("66_grvdn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5413723, 0, 2.458796)
+
+[node name="SM_Floor_04_A172" parent="Floor" unique_id=695054023 instance=ExtResource("67_rbnks")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6062489, 0, -4.264747)
+
+[node name="SM_Floor_04_A182" parent="Floor" unique_id=970087956 instance=ExtResource("68_jmxqx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3654232, 0, -4.244805)
+
+[node name="SM_Floor_04_A2" parent="Floor" unique_id=76764952 instance=ExtResource("69_x1fk4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6465206, 0, -1.8834558)
+
+[node name="Pillar" type="Node3D" parent="." unique_id=1626310044]
+
+[node name="SM_Pillar_012" parent="Pillar" unique_id=1089382142 instance=ExtResource("84_31akt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.801994, 0, 31.55832)
+
+[node name="SM_Pillar_22" parent="Pillar" unique_id=1044187501 instance=ExtResource("85_cjkb7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.943047, 0, 33.363865)
+
+[node name="SM_Pillar_32" parent="Pillar" unique_id=449896972 instance=ExtResource("79_j35xs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.801994, 0, 33.952267)
+
+[node name="SM_Pillar_42" parent="Pillar" unique_id=1061783221 instance=ExtResource("83_s5xt7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.024057, 0, 36.975082)
+
+[node name="SM_Pillar_52" parent="Pillar" unique_id=1777773760 instance=ExtResource("86_o6j6b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.801994, 0, 31.55832)
+
+[node name="SM_Pillar_62" parent="Pillar" unique_id=1959027573 instance=ExtResource("87_siagj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.801994, 0, 40.70771)
+
+[node name="SM_Pillar_72" parent="Pillar" unique_id=387422233 instance=ExtResource("70_s7x3i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.48439, 0, 30.469315)
+
+[node name="Ceiling" type="Node3D" parent="." unique_id=1912141284]
+
+[node name="SM_Ceiling_03_G_A22" parent="Ceiling" unique_id=1895188045 instance=ExtResource("88_dyboa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.902027, 0, 9.709162)
+
+[node name="SM_Ceiling_03_G_A2" parent="Ceiling" unique_id=745114568 instance=ExtResource("89_qf0du")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.902027, 0, 9.709162)
+
+[node name="SM_Ceiling_Wall_01_072" parent="Ceiling" unique_id=1124456825 instance=ExtResource("90_pu37r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.895863, 0, 26.536526)
+
+[node name="SM_Ceiling_Wall_01_82" parent="Ceiling" unique_id=1191830384 instance=ExtResource("91_y5f4j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.503723, 0, 25.24886)
+
+[node name="SM_Ceiling_Wall_01_92" parent="Ceiling" unique_id=359814270 instance=ExtResource("76_ngk0y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.221336, 0, 20.77191)
+
+[node name="SM_Ceiling_Wall_01_102" parent="Ceiling" unique_id=1147509629 instance=ExtResource("92_sw04f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.995865, 0, 22.236526)
+
+[node name="SM_Ceiling_Wall_01_112" parent="Ceiling" unique_id=2005453256 instance=ExtResource("93_aivar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.595863, 0, 18.736526)
+
+[node name="SM_Ceiling_Wall_01_122" parent="Ceiling" unique_id=1306114383 instance=ExtResource("94_acrtf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.69586, 0, 28.636528)
+
+[node name="SM_Ceiling_Wall_01_132" parent="Ceiling" unique_id=554511158 instance=ExtResource("95_wf1m6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.49586, 0, 26.436527)
+
+[node name="SM_Ceiling_Wall_01_142" parent="Ceiling" unique_id=685311415 instance=ExtResource("96_qx5vd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.895863, 0, 16.236526)
+
+[node name="SM_Ceiling_Wall_01_152" parent="Ceiling" unique_id=735486909 instance=ExtResource("97_u72j2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.395863, 0, 24.636528)
+
+[node name="SM_Ceiling_Wall_01_162" parent="Ceiling" unique_id=2104713054 instance=ExtResource("98_7s3es")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.895863, 0, 11.856574)
+
+[node name="SM_Ceiling_Wall_01_172" parent="Ceiling" unique_id=1547002508 instance=ExtResource("72_gu0y5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.999287, 0, 18.130135)
+
+[node name="SM_Ceiling_Wall_01_182" parent="Ceiling" unique_id=257613978 instance=ExtResource("80_ok2nr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.895863, 0, 21.908535)
+
+[node name="SM_Ceiling_Wall_01_192" parent="Ceiling" unique_id=767246268 instance=ExtResource("71_l2ahc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.366055, 0, 19.498991)
+
+[node name="SM_Ceiling_Wall_01_202" parent="Ceiling" unique_id=1761348091 instance=ExtResource("99_w8qln")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.89384, 0, 16.236526)
+
+[node name="SM_Ceiling_Wall_01_212" parent="Ceiling" unique_id=1327959838 instance=ExtResource("100_d2dv6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.348488, 0, 11.719876)
+
+[node name="SM_Ceiling_Wall_01_222" parent="Ceiling" unique_id=1717371171 instance=ExtResource("101_6l7hm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.26905, 0, 29.902191)
+
+[node name="SM_Ceiling_Wall_01_232" parent="Ceiling" unique_id=2040621817 instance=ExtResource("81_i3asw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.395863, 0, 21.836527)
+
+[node name="SM_Ceiling_Wall_01_242" parent="Ceiling" unique_id=1962962718 instance=ExtResource("102_2gdr0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.395863, 0, 22.436527)
+
+[node name="SM_Ceiling_Wall_01_252" parent="Ceiling" unique_id=1821366605 instance=ExtResource("77_tsfx8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.437065, 0, 16.226038)
+
+[node name="SM_Ceiling_Wall_01_262" parent="Ceiling" unique_id=46623287 instance=ExtResource("103_3ir3l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.895863, 0, 29.241663)
+
+[node name="SM_Ceiling_Wall_01_272" parent="Ceiling" unique_id=397136117 instance=ExtResource("104_voytn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.595863, 0, 12.936526)
+
+[node name="SM_Ceiling_Wall_01_282" parent="Ceiling" unique_id=192824894 instance=ExtResource("73_cmrmq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.487522, 0, 26.206688)
+
+[node name="SM_Ceiling_Wall_01_292" parent="Ceiling" unique_id=1832862851 instance=ExtResource("105_fh6v6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66.09586, -2.3, 16.236526)
+
+[node name="SM_Ceiling_Wall_01_302" parent="Ceiling" unique_id=526355943 instance=ExtResource("78_e6im3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.040047, 0, 31.064047)
+
+[node name="SM_Ceiling_Wall_01_312" parent="Ceiling" unique_id=1384287198 instance=ExtResource("106_vv17d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.495865, 0, 12.536527)
+
+[node name="SM_Ceiling_Wall_01_322" parent="Ceiling" unique_id=1967292642 instance=ExtResource("107_v2alp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.795864, -0.6, 16.236526)
+
+[node name="SM_Ceiling_Wall_01_332" parent="Ceiling" unique_id=549386235 instance=ExtResource("108_e7tsn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.796, 0, 15.037)
+
+[node name="SM_Ceiling_Wall_01_342" parent="Ceiling" unique_id=1465474871 instance=ExtResource("109_skrwp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.895863, 0, 24.847662)
+
+[node name="SM_Ceiling_Wall_01_352" parent="Ceiling" unique_id=1527461045 instance=ExtResource("110_x7kef")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.19586, 0, 21.836527)
+
+[node name="Room1" type="Node3D" parent="." unique_id=2143304359]
+
+[node name="Floor" type="Node3D" parent="Room1" unique_id=1314564841]
+
+[node name="SM_Floor_04_A153" parent="Room1/Floor" unique_id=2004225524 instance=ExtResource("65_432hj")]
+
+[node name="SM_Floor_04_A154" parent="Room1/Floor" unique_id=81468068 instance=ExtResource("65_432hj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="SM_Floor_04_A155" parent="Room1/Floor" unique_id=1629067778 instance=ExtResource("65_432hj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+
+[node name="SM_Floor_04_A157" parent="Room1/Floor" unique_id=142663990 instance=ExtResource("65_432hj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+
+[node name="SM_Floor_04_A156" parent="Room1/Floor" unique_id=1657313827 instance=ExtResource("65_432hj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="SM_Floor_04_A3" parent="Room1/Floor" unique_id=1012483924 instance=ExtResource("69_x1fk4")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.002, 0, -3)
+
+[node name="SM_Floor_04_A4" parent="Room1/Floor" unique_id=103017541 instance=ExtResource("69_x1fk4")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.998, 0, -3)
+
+[node name="SM_Floor_04_A5" parent="Room1/Floor" unique_id=903352975 instance=ExtResource("69_x1fk4")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.998, 0, 3)
+
+[node name="SM_Floor_04_A6" parent="Room1/Floor" unique_id=2117008897 instance=ExtResource("69_x1fk4")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.002, 0, 3)
+
+[node name="SM_Floor_04_A163" parent="Room1/Floor" unique_id=1147704658 instance=ExtResource("66_grvdn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
+
+[node name="SM_Floor_04_A164" parent="Room1/Floor" unique_id=84235792 instance=ExtResource("66_grvdn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="Pillar" type="Node3D" parent="Room1" unique_id=1192271805]
+
+[node name="SM_Pillar_43" parent="Room1/Pillar" unique_id=2134902594 instance=ExtResource("83_s5xt7")]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -4.2000003, 0, -4.3)
+
+[node name="Door" type="Node3D" parent="." unique_id=1190072502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.4, 0, -23)
+
+[node name="SM_Door_01_A2" parent="Door" unique_id=1544842341 instance=ExtResource("108_610kc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8686676, 0, 0)
+
+[node name="SM_Door_01_B2" parent="Door" unique_id=1074465206 instance=ExtResource("109_y7l3o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.875355, 0, -5.5696297)
+
+[node name="SM_Door_01_C2" parent="Door" unique_id=1701526245 instance=ExtResource("110_gs8th")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.551191)
+
+[node name="SM_Door_01_D2" parent="Door" unique_id=1030501822 instance=ExtResource("111_k8rm8")]
+
+[node name="SM_Door_01_E2" parent="Door" unique_id=1266953269 instance=ExtResource("112_aj3i0")]
+
+[node name="SM_Door_01_light_F2" parent="Door" unique_id=256257793 instance=ExtResource("113_kj1tr")]
+
+[node name="SM_Door_02_A2" parent="Door" unique_id=2060984128 instance=ExtResource("114_4spsf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.097862, 0, 0)
+
+[node name="SM_Door_02_B2" parent="Door" unique_id=1644192802 instance=ExtResource("115_tiqsh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.494972)
+
+[node name="SM_Door_02_C2" parent="Door" unique_id=337093228 instance=ExtResource("116_iwu2e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.419132, 0, 0)
+
+[node name="SM_Door_02_D2" parent="Door" unique_id=1219190572 instance=ExtResource("117_bk3ma")]
+
+[node name="SM_Door_02_E2" parent="Door" unique_id=1256506560 instance=ExtResource("118_hfcka")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.630112, 0, 0)
+
+[node name="SM_Door_02_Glass_F2" parent="Door" unique_id=1138736387 instance=ExtResource("119_h0hos")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8532944, 0, 3.871563)
+
+[node name="SM_Door_02_Glass_G2" parent="Door" unique_id=253413401 instance=ExtResource("120_0ttrw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10.618518)
+
+[node name="SM_Door_03_A2" parent="Door" unique_id=382380267 instance=ExtResource("121_78dcv")]
+
+[node name="SM_Door_03_B2" parent="Door" unique_id=382800534 instance=ExtResource("122_iqqm4")]
+
+[node name="SM_Door_03_C2" parent="Door" unique_id=1353069622 instance=ExtResource("123_vs5nt")]
+
+[node name="SM_Door_03_D2" parent="Door" unique_id=2056910265 instance=ExtResource("124_ddwba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.797661, 0, 5.5460052)
+
+[node name="SM_Door_03_E2" parent="Door" unique_id=643736582 instance=ExtResource("125_5v7tm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.31855, 0, 8.123369)
+
+[node name="SM_Door_03_F2" parent="Door" unique_id=1732030531 instance=ExtResource("126_uc7tq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.0539246)

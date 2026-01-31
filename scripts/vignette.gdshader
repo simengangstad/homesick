@@ -1,6 +1,6 @@
 shader_type canvas_item;
 
-uniform float vignette_intensity = 0.4;
+uniform float vignette_intensity = 0.0;  // 0.4 is good, but start at 0 to avoid startup artifact
 
 float vignette(vec2 uv){
 	uv *= 1.0 - uv.xy;

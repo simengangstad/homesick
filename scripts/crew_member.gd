@@ -55,8 +55,8 @@ func die() -> void:
 	if is_alive:
 		print("CrewMember died: ", self)
 		is_alive = false
-		$MeshInstance3D.position -= Vector3.UP * 0.5
-		$MeshInstance3D.global_rotate(Vector3.RIGHT, PI/2)  # TODO animation
+		crew_animated.position -= Vector3.UP * 0.5
+		crew_animated.global_rotate(Vector3.RIGHT, PI/2)  # TODO animation
 
 func _ready() -> void:
 	# Add to crew member group for easy reference

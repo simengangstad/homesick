@@ -59,7 +59,7 @@ func _input(event) -> void:
 
 func _physics_process(delta: float) -> void:
 	# this can unassign host character, so it must be first
-	if Input.is_action_just_pressed("jump"):
+	if Input.is_action_just_pressed("jump") and not movement_disabled:
 		if host_character:
 			host_character.detach_facehugger()
 		previous_host_character = host_character

@@ -42,7 +42,7 @@ transform = Transform3D(0.6427876, 0, 0.7660443, 0, 1, 0, -0.7660443, 0, 0.64278
 [node name="SM_Pillar_44" parent="Walls" unique_id=998490238 instance=ExtResource("83_2cw71")]
 transform = Transform3D(0.6427876, 0, 0.7660443, 0, 1, 0, -0.7660443, 0, 0.6427876, 2.5, 0, 0.18499994)
 
-[node name="Floor" type="Node3D" parent="." unique_id=1075123906]
+[node name="Floor" type="Node3D" parent="." unique_id=1075123906 groups=["navigation_mesh_source_group"]]
 
 [node name="SM_Floor_04_A23" parent="Floor" unique_id=641480070 instance=ExtResource("52_eqiyo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 1)

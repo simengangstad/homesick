@@ -19,7 +19,7 @@
 [node name="SM_Pillar_77" parent="." unique_id=957698164 instance=ExtResource("70_rcqgr")]
 transform = Transform3D(0.9396925, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, 0.9396925, 2.8481832, 0, -2.7212582)
 
-[node name="Floor" type="Node3D" parent="." unique_id=58147455]
+[node name="Floor" type="Node3D" parent="." unique_id=58147455 groups=["navigation_mesh_source_group"]]
 
 [node name="SM_Floor_04_A133" parent="Floor" unique_id=1305737269 instance=ExtResource("63_futgv")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 0, 2.013586)

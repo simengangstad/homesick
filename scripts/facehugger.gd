@@ -41,7 +41,7 @@ func take_over_host(new_host: CrewMember):
 	reparent(new_host)
 	rotation = Vector3.ZERO
 	player_camera.rotation = Vector3.ZERO
-	position = Vector3.UP * 0.5  # TODO maybe don't hardcode relative camera transform
+	position = Vector3.UP * 1.5  # TODO maybe don't hardcode relative camera transform
 	facehugger_collider.disabled = true
 	freeze = true
 

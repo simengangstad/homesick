@@ -36,11 +36,13 @@ var attached_facehugger: FaceHugger = null
 # This is called by the facehugger when attaching
 func attach_facehugger(facehugger: FaceHugger) -> void:
 	attached_facehugger = facehugger
+	visible = false
 
 # This is called by the facehugger when detaching
 func detach_facehugger() -> void:
 	attached_facehugger = null
 	health = 0  # we want the character to die when we detach from it
+	visible = true
 
 # returns the damage taken
 func take_damage(damage: float) -> float:
@@ -55,7 +57,7 @@ func die() -> void:
 	if is_alive:
 		print("CrewMember died: ", self)
 		is_alive = false
-		crew_animated.position -= Vector3.UP * 0.5
+		crew_animated.position += Vector3.UP * 0.2
 		crew_animated.global_rotate(Vector3.RIGHT, PI/2)  # TODO animation
 
 func _ready() -> void:

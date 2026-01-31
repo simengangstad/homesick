@@ -14,7 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://cjp8mqnkkhesx" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_22.gltf" id="94_mqybj"]
 [ext_resource type="PackedScene" uid="uid://cnq5ipqnl85x6" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_25.gltf" id="97_iwlin"]
 [ext_resource type="PackedScene" uid="uid://d3l6e66vqoswk" path="res://Assets/Sci-Fi corridor/SM_Ceiling_Wall_01_30.gltf" id="102_1kkui"]
-[ext_resource type="PackedScene" uid="uid://bx37kmpqxnqai" path="res://scenes/rooms/Door.tscn" id="108_mwijb"]
+[ext_resource type="PackedScene" uid="uid://bx37kmpqxnqai" path="res://scenes/Door.tscn" id="108_mwijb"]
 [ext_resource type="PackedScene" uid="uid://4qgvf3ctb54f" path="res://scenes/lamps/RectangularLamp.tscn" id="109_hrkv2"]
 
 [node name="Room2" type="Node3D" unique_id=805101939]

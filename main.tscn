@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://bmq1h73jvmiik"]
 
 [ext_resource type="PackedScene" uid="uid://bxby3apsgxlug" path="res://map.tscn" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://ictu2432s3s3" path="res://scripts/player_controller.gd" id="1_lquwl"]
 [ext_resource type="PackedScene" uid="uid://bh6dru24nbi0l" path="res://scenes/CrewMember.tscn" id="2_0xm2m"]
-[ext_resource type="Script" uid="uid://cswkm1hk0t74l" path="res://scripts/gui.gd" id="3_1bvp3"]
+[ext_resource type="Script" path="res://scripts/gui.gd" id="3_1bvp3"]
 [ext_resource type="Shader" uid="uid://toh4pbdojlh6" path="res://GUI/skill_check.gdshader" id="3_h2yge"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_0xm2m"]
@@ -36,7 +37,21 @@ shader_parameter/zone3_enabled = false
 shader_parameter/zone_color = Color(0.2, 1, 0.4, 1)
 shader_parameter/edge_softness = 0.0070000003325
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lquwl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7gqxh"]
+albedo_color = Color(0.3529412, 1, 0.1764706, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_7mycd"]
+material = SubResource("StandardMaterial3D_7gqxh")
+
 [node name="Main" type="Node3D" unique_id=560875295]
+
+[node name="PlayerController" type="Node3D" parent="." unique_id=2012976486 node_paths=PackedStringArray("host_character", "player_camera")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9860387, 0)
+script = ExtResource("1_lquwl")
+host_character = NodePath("../StartingHost")
+player_camera = NodePath("../StartingHost/PlayerCamera")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=8693950]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.615869, 2.5659437, -1.6588516)
@@ -47,7 +62,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6465254, 0)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=705541287]
 transform = Transform3D(1, 0, 0, 0, 0.36006194, 0.9329284, 0, -0.93292844, 0.36006194, -0.22880173, 47.450016, 57.590263)
-current = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=851218305]
 environment = SubResource("Environment_0xm2m")
@@ -101,3 +115,19 @@ grow_horizontal = 2
 grow_vertical = 0
 size_flags_horizontal = 4
 size_flags_vertical = 4
+
+[node name="StartingHost" type="CharacterBody3D" parent="." unique_id=1942382859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.063171, 3.558023, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StartingHost" unique_id=1161059096]
+shape = SubResource("CapsuleShape3D_lquwl")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StartingHost" unique_id=1382878389]
+mesh = SubResource("CapsuleMesh_7mycd")
+
+[node name="PlayerCamera" type="Camera3D" parent="StartingHost" unique_id=1292226605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+current = true
+
+[node name="TargetRaycast" type="RayCast3D" parent="StartingHost/PlayerCamera" unique_id=1448543170]
+target_position = Vector3(0, 0, -2)

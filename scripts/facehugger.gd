@@ -1,0 +1,76 @@
+extends Node3D
+
+const SPEED = 5.0
+const JUMP_VELOCITY = 4.5
+const LOOK_SENSITIVITY = 0.001
+const IMPULSE_FORCE = 7.0
+
+@export var host_character: CharacterBody3D = null
+@export var player_camera: Camera3D = null
+@export var facehugger_body: RigidBody3D = null
+@export var facehugger_collider: CollisionShape3D = null
+
+var previous_host_character: CharacterBody3D = null
+
+func take_over_host(new_host: CharacterBody3D):
+	assert(new_host)
+	host_character = new_host
+	facehugger_body.reparent(new_host, true)
+	facehugger_body.rotation = Vector3.ZERO
+	facehugger_body.position = Vector3.UP * 0.5  # TODO maybe don't hardcode relative camera transform
+	facehugger_collider.disabled = true
+	facehugger_body.freeze = true
+
+func _ready() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	assert(facehugger_body)
+	assert(facehugger_collider)
+	assert(player_camera)
+
+func _input(event) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
+	var character: Node3D = host_character
+	if not host_character:
+		character = player_camera
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		character.global_rotate(Vector3.DOWN, event.screen_relative.x * LOOK_SENSITIVITY)
+		player_camera.rotation.x -= event.screen_relative.y * LOOK_SENSITIVITY
+
+func _physics_process(delta: float) -> void:
+	# this can unassign host character, so it must be first
+	if Input.is_action_just_pressed("interact"):
+		previous_host_character = host_character
+		if previous_host_character:
+			previous_host_character.set_collision_layer_value(1, 0)
+		host_character = null
+		facehugger_collider.disabled = false
+		facehugger_body.freeze = false
+		facehugger_body.reparent(get_tree().root)
+		var camera_forward := -player_camera.global_basis.z
+		facehugger_body.apply_impulse(camera_forward * IMPULSE_FORCE)
+
+	if not host_character:
+		return  # after this is host logic, don't run if no host
+
+	if not host_character.is_on_floor():
+		host_character.velocity += host_character.get_gravity() * delta
+
+	if Input.is_action_just_pressed("jump") and host_character.is_on_floor():
+		host_character.velocity.y = JUMP_VELOCITY
+
+	var input_dir := Input.get_vector("move_left", "move_right", "move_forwards", "move_backwards")
+	var direction := (host_character.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	if direction:
+		host_character.velocity.x = direction.x * SPEED
+		host_character.velocity.z = direction.z * SPEED
+	else:
+		host_character.velocity.x = move_toward(host_character.velocity.x, 0, SPEED)
+		host_character.velocity.z = move_toward(host_character.velocity.z, 0, SPEED)
+
+	host_character.move_and_slide()
+
+func _on_facehugger_body_body_entered(body: Node) -> void:
+	if body is CharacterBody3D and body != previous_host_character:
+		take_over_host(body)

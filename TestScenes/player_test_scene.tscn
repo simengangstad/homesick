@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bd4b3mdvc01i"]
 
-[ext_resource type="Script" uid="uid://ictu2432s3s3" path="res://scripts/player_controller.gd" id="1_7gqxh"]
+[ext_resource type="PackedScene" uid="uid://fyjqmt0ver4q" path="res://scenes/Facehugger.tscn" id="1_7gqxh"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_2pkcw"]
 
@@ -29,12 +29,6 @@ size = Vector3(4, 4, 4)
 
 [node name="PlayerTestScene" type="Node3D" unique_id=1414123228]
 
-[node name="PlayerController" type="Node3D" parent="." unique_id=1248552414 node_paths=PackedStringArray("host_character", "player_camera")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9860387, 0)
-script = ExtResource("1_7gqxh")
-host_character = NodePath("../ControllableHost")
-player_camera = NodePath("../ControllableHost/PlayerCamera")
-
 [node name="Ground" type="StaticBody3D" parent="." unique_id=1005174537]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=137910535]
@@ -52,12 +46,6 @@ shape = SubResource("CapsuleShape3D_eo5vh")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ControllableHost" unique_id=1082443043]
 mesh = SubResource("CapsuleMesh_n5ajh")
-
-[node name="PlayerCamera" type="Camera3D" parent="ControllableHost" unique_id=1621870061]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-
-[node name="TargetRaycast" type="RayCast3D" parent="ControllableHost/PlayerCamera" unique_id=614117804]
-target_position = Vector3(0, 0, -2)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1466848980]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.806841, 2.4362285, 0)
@@ -100,3 +88,6 @@ mesh = SubResource("BoxMesh_n5ajh")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube3" unique_id=1314761379]
 shape = SubResource("BoxShape3D_n5ajh")
+
+[node name="Facehugger" parent="." unique_id=1860249609 instance=ExtResource("1_7gqxh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0.71443295)

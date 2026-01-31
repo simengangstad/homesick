@@ -4,23 +4,35 @@ const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 const LOOK_SENSITIVITY = 0.001
 const IMPULSE_FORCE = 7.0
-const MAX_HEALTH = 100.0
+const MAX_HEALTH = 50.0
 const DAMAGE_PER_SECOND = 10.0
 const REGEN_PER_SECOND = 5.0
 
 @export var host_character: CrewMember = null
 @export var player_camera: Camera3D = null
 @export var facehugger_collider: CollisionShape3D = null
-@export var red_screen_edges_ui: ColorRect = null
+@export var red_vignette: ColorRect = null
+@export var black_vignette: ColorRect = null
+@export var game_manager: Node3D = null
 
 var previous_host_character: CrewMember = null
 var health = MAX_HEALTH
+var is_alive: bool = true
+var force_detach: bool = false
 
 # Task mode variables
 var movement_disabled: bool = false
 
 # Alert signal
 signal alert_player_position(player_position: Vector3)
+
+func die() -> void:
+	if is_alive:
+		is_alive = false
+		if game_manager:
+			game_manager.player_has_died()
+		else:
+			print("WARN: Player died, but couldn't find a GameManager to handle it")
 
 func take_over_host(new_host: CrewMember):
 	assert(new_host)
@@ -37,9 +49,11 @@ func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	assert(facehugger_collider)
 	assert(player_camera)
-	assert(red_screen_edges_ui)
-	red_screen_edges_ui.visible = true  # it's not visible by default to avoid editor clutter
-	
+	assert(red_vignette)
+	assert(black_vignette)
+
+	red_vignette.visible = true  # it's not visible by default to avoid editor clutter
+
 	# Add to player group for easy reference
 	add_to_group("player")
 	
@@ -57,9 +71,10 @@ func _input(event) -> void:
 		character.global_rotate(Vector3.DOWN, event.screen_relative.x * LOOK_SENSITIVITY)
 		player_camera.rotation.x -= event.screen_relative.y * LOOK_SENSITIVITY
 
+
 func _physics_process(delta: float) -> void:
 	# this can unassign host character, so it must be first
-	if Input.is_action_just_pressed("jump") and not movement_disabled:
+	if force_detach or (Input.is_action_just_pressed("jump") and not movement_disabled):
 		if host_character:
 			host_character.detach_facehugger()
 		previous_host_character = host_character
@@ -72,20 +87,42 @@ func _physics_process(delta: float) -> void:
 		var camera_forward := -player_camera.global_basis.z
 		
 		if previous_host_character or linear_velocity.length() < 2.5:
-			apply_impulse(camera_forward * IMPULSE_FORCE)
+			var impulse_force = IMPULSE_FORCE / 2 if force_detach else IMPULSE_FORCE
+			apply_impulse(camera_forward * impulse_force)
+		force_detach = false
 
+	var amount_healed = 0.0
+	if host_character:
+		var amount_attempted_healed = DAMAGE_PER_SECOND * delta
+		if health < MAX_HEALTH:
+			amount_attempted_healed += REGEN_PER_SECOND * delta
+		
+		amount_healed += host_character.take_damage(amount_attempted_healed)
+		if not host_character.is_alive:
+			force_detach = true
+
+	var delta_health = -DAMAGE_PER_SECOND * delta + amount_healed
+	health += delta_health
+		
+	if health >= MAX_HEALTH:
+		health = MAX_HEALTH
+	
+	if health < 0:
+		health = 0
+		die()
 	var normalized_health = clamp(1.0 - (health / MAX_HEALTH), 0, 1)
-	red_screen_edges_ui.material.set("shader_parameter/vignette_intensity", normalized_health)
-	if not host_character:
-		health -= DAMAGE_PER_SECOND * delta
-		if health < 0:
-			print("DEAD")  # TODO game manager
-		return  # after this is host logic, don't run if no host
+	red_vignette.material.set("shader_parameter/vignette_intensity", normalized_health)
+
+	if host_character:
+		var normalized_host_health = clamp(1.0 - host_character.health / host_character.MAX_HEALTH, 0, 1)
+		black_vignette.material.set("shader_parameter/vignette_intensity", normalized_host_health)
+		black_vignette.visible = true
 	else:
-		# TODO only if host_character has health
-		health += REGEN_PER_SECOND * delta
-		if health > MAX_HEALTH:
-			health = MAX_HEALTH
+		black_vignette.visible = false
+
+
+	if not host_character:
+		return  # after this is host-only logic
 
 	if not host_character.is_on_floor():
 		host_character.velocity += host_character.get_gravity() * delta

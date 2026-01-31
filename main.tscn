@@ -5,7 +5,8 @@
 [ext_resource type="Script" uid="uid://cswkm1hk0t74l" path="res://scripts/gui.gd" id="3_1bvp3"]
 [ext_resource type="Shader" uid="uid://toh4pbdojlh6" path="res://GUI/skill_check.gdshader" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://fyjqmt0ver4q" path="res://scenes/Facehugger.tscn" id="6_7mycd"]
-[ext_resource type="PackedScene" path="res://scenes/task_area.tscn" id="6_272bh"]
+[ext_resource type="PackedScene" uid="uid://d1u2lygnau0nt" path="res://scenes/task_area.tscn" id="6_272bh"]
+[ext_resource type="Script" uid="uid://whxhwkrqsbqb" path="res://scripts/game_manager.gd" id="7_272bh"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_0xm2m"]
 vertices = PackedVector3Array(10.5, -0.6465254, 3.5, 10.75, -0.6465254, -3.25, -22.75, -0.6465254, -3.25, -22.75, -0.6465254, 3.5, 13.25, -0.6465254, 4.75, 13.25, -0.6465254, 6.25, 14, -0.6465254, 6.25, 14.25, -0.6465254, 4.25, 12.5, -0.6465254, 3.75, 15.25, -0.6465254, 3.5, 16.5, -0.6465254, -3.25, 16.75, -0.6465254, 3.5, 24, -0.6465254, 3.5, 24, -0.6465254, -3.25, -13.75, -0.6465254, 38, -13, -0.6465254, 38, -13, -0.6465254, 36.75, -14, -0.6465254, 36.25, 21, -0.6465254, 35.5, 21, -0.6465254, 8.75, 15.25, -0.6465254, 8.75, 14, -0.6465254, 7.5, 13, -0.6465254, 8, -20.75, -0.6465254, 8.75, -20.75, -0.6465254, 35.5, -15, -0.6465254, 35.5, 12, -0.6465254, 8.75, -11.75, -0.6465254, 35.5, 26.25, -0.6465254, 37.25, 35.75, -0.6465254, 37.25, 35.75, -0.6465254, 8.5, 26.25, -0.6465254, 8.5, 26.25, -0.6465254, 39.25, 25, -0.6465254, 40.5, 16.75, -0.6465254, 67.25, 35.75, -0.6465254, 67.25, 16.5, -0.6465254, 40.5, -13, -0.6465254, 39.25, -14, -0.6465254, 39.75, -15, -0.6465254, 40.5, -20.75, -0.6465254, 40.5, -20.75, -0.6465254, 67.25, -11.75, -0.6465254, 40.5, 10.5, -0.6465254, 67.25, 10.75, -0.6465254, 40.5, 12, -0.6465254, 67.25, 13, -0.6465254, 68.5, 14.25, -0.6465254, 68.5, 15.25, -0.6465254, 67.25)
@@ -37,6 +38,16 @@ shader_parameter/zone3_width = 0.1
 shader_parameter/zone3_enabled = false
 shader_parameter/zone_color = Color(0.2, 1, 0.4, 1)
 shader_parameter/edge_softness = 0.0070000003325
+
+[sub_resource type="SystemFont" id="SystemFont_272bh"]
+font_names = PackedStringArray("P052")
+
+[sub_resource type="LabelSettings" id="LabelSettings_5vw27"]
+font = SubResource("SystemFont_272bh")
+font_size = 150
+font_color = Color(1, 0, 0, 1)
+shadow_size = 8
+shadow_color = Color(0, 0, 0, 1)
 
 [node name="Main" type="Node3D" unique_id=560875295]
 
@@ -86,6 +97,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.39891, 3.151163, 28.36214)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.39891, 3.151163, 48.282722)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1807624825]
+visible = false
 script = ExtResource("3_1bvp3")
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1911818738]
@@ -103,8 +115,28 @@ grow_vertical = 0
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="FacehuggerBody" parent="." unique_id=132442193 instance=ExtResource("6_7mycd")]
+[node name="Facehugger" parent="." unique_id=132442193 node_paths=PackedStringArray("game_manager") instance=ExtResource("6_7mycd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.137849, 0)
+game_manager = NodePath("../GameManager")
 
 [node name="Task Area" parent="." unique_id=763477906 instance=ExtResource("6_272bh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.814232, 1.4769665, -4.6680737)
+
+[node name="GameManager" type="Node3D" parent="." unique_id=21319148 node_paths=PackedStringArray("you_died_screen")]
+unique_name_in_owner = true
+script = ExtResource("7_272bh")
+you_died_screen = NodePath("YouDiedScreen")
+
+[node name="YouDiedScreen" type="CanvasLayer" parent="GameManager" unique_id=1705867021]
+visible = false
+
+[node name="Label" type="Label" parent="GameManager/YouDiedScreen" unique_id=239691572]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "YOU DIED"
+label_settings = SubResource("LabelSettings_5vw27")
+horizontal_alignment = 1
+vertical_alignment = 1

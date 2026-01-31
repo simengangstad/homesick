@@ -2,12 +2,15 @@ class_name CrewMember extends CharacterBody3D
 
 # Constants
 const SPEED = 250.0
+const MAX_HEALTH = 200.0
 @export var ALERT_RANGE = 100.0  # 5 meter alert detection range
 @export var CHASE_SPEED = 300.0  # Speed when chasing player
 
 # States
 enum State { IDLE, WAITING_TO_MOVE, MOVE, ALERTED, CHASING, SEARCHING }
 var state : State = State.IDLE
+var health = MAX_HEALTH
+var is_alive: bool = true
 
 # Timer
 var idle_wait_time: float = 1.5
@@ -36,6 +39,23 @@ func attach_facehugger(facehugger: FaceHugger) -> void:
 # This is called by the facehugger when detaching
 func detach_facehugger() -> void:
 	attached_facehugger = null
+	health = 0  # we want the character to die when we detach from it
+
+# returns the damage taken
+func take_damage(damage: float) -> float:
+	var health_before = health
+	health -= damage
+	if health <= 0:
+		health = 0
+	var damage_taken = health_before - health
+	return damage_taken
+
+func die() -> void:
+	if is_alive:
+		print("CrewMember died: ", self)
+		is_alive = false
+		$MeshInstance3D.position -= Vector3.UP * 0.5
+		$MeshInstance3D.global_rotate(Vector3.RIGHT, PI/2)  # TODO animation
 
 func _ready() -> void:
 	# Add to crew member group for easy reference
@@ -62,6 +82,10 @@ func _on_alert(player_position: Vector3) -> void:
 	state = State.ALERTED
 
 func _physics_process(delta: float) -> void:
+	if health <= 0:
+		die()
+	if not is_alive:
+		return
 	if attached_facehugger:
 		return  # CharacteBody is controlled by the facehugger script
 

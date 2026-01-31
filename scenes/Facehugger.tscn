@@ -2,16 +2,21 @@
 
 [ext_resource type="Script" uid="uid://ictu2432s3s3" path="res://scripts/facehugger.gd" id="1_lo238"]
 [ext_resource type="Shader" uid="uid://bljri0ie4f7i7" path="res://scripts/vignette.gdshader" id="2_n8jey"]
+[ext_resource type="Shader" uid="uid://dqx4pwu3nrt1j" path="res://scripts/black_vignette.gdshader" id="3_n8jey"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tfhxg"]
 shader = ExtResource("2_n8jey")
 shader_parameter/vignette_intensity = 0.4
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kl28v"]
+shader = ExtResource("3_n8jey")
+shader_parameter/vignette_intensity = 0.0
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_lo238"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_lo238"]
 
-[node name="Facehugger" type="RigidBody3D" unique_id=132442193 node_paths=PackedStringArray("player_camera", "facehugger_collider", "red_screen_edges_ui")]
+[node name="Facehugger" type="RigidBody3D" unique_id=132442193 node_paths=PackedStringArray("player_camera", "facehugger_collider", "red_vignette", "black_vignette")]
 axis_lock_angular_x = true
 axis_lock_angular_y = true
 axis_lock_angular_z = true
@@ -20,7 +25,8 @@ max_contacts_reported = 1
 script = ExtResource("1_lo238")
 player_camera = NodePath("PlayerCamera")
 facehugger_collider = NodePath("CollisionShape3D")
-red_screen_edges_ui = NodePath("PlayerCamera/RedVignette")
+red_vignette = NodePath("PlayerCamera/RedVignette")
+black_vignette = NodePath("PlayerCamera/BlackVignette")
 
 [node name="PlayerCamera" type="Camera3D" parent="." unique_id=1339270274]
 current = true
@@ -34,6 +40,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.6656041, 3.6098065e-08, 6.256998e-07, 1)
+
+[node name="BlackVignette" type="ColorRect" parent="PlayerCamera" unique_id=1965051443]
+visible = false
+material = SubResource("ShaderMaterial_kl28v")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1717890822]
 shape = SubResource("SphereShape3D_lo238")

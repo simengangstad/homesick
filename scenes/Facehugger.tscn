@@ -13,8 +13,11 @@ shader = ExtResource("3_n8jey")
 shader_parameter/vignette_intensity = 0.0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_lo238"]
+radius = 0.25
 
 [sub_resource type="SphereMesh" id="SphereMesh_lo238"]
+radius = 0.25
+height = 0.5
 
 [node name="Facehugger" type="RigidBody3D" unique_id=132442193 node_paths=PackedStringArray("player_camera", "facehugger_collider", "red_vignette", "black_vignette")]
 axis_lock_angular_x = true

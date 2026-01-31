@@ -27,6 +27,7 @@ var search_move_timer: float = 0.0
 var is_alerted: bool = false
 var alert_target_position: Vector3 = Vector3.ZERO
 var face: Node3D = null
+var visible_bodies = []
 
 # Node references
 @onready var navigation_agent_3d: NavigationAgent3D = $NavigationAgent3D
@@ -91,6 +92,18 @@ func _physics_process(delta: float) -> void:
 		return
 	if attached_facehugger:
 		return  # CharacteBody is controlled by the facehugger script
+
+	for body in visible_bodies:
+		var body_is_suspicious: bool = false
+		if body is FaceHugger:
+			body_is_suspicious = true
+		if body is CrewMember:
+			if body.attached_facehugger and not body.attached_facehugger.movement_disabled:
+				body_is_suspicious = true
+
+		if body_is_suspicious:
+			print("CrewMember saw something suspicious: ", body)
+			_on_alert(body.global_position)
 
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -215,3 +228,16 @@ func _on_navigation_agent_3d_target_reached() -> void:
 func _on_navigation_agent_3d_velocity_computed(safe_velocity: Vector3) -> void:
 	if is_on_floor():
 		velocity = safe_velocity
+
+
+func _on_vision_area_body_exited(body: Node3D) -> void:
+	if body not in visible_bodies:
+		print("WARNING: body exited vision area but was not in visible_bodies: ", body)
+	else:
+		visible_bodies.erase(body)
+
+
+func _on_vision_area_body_entered(body: Node3D) -> void:
+	if body not in visible_bodies:
+		visible_bodies.append(body)
+	pass # Replace with function body.

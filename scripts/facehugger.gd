@@ -57,7 +57,9 @@ func _physics_process(delta: float) -> void:
 		facehugger_body.freeze = false
 		facehugger_body.reparent(get_tree().root)
 		var camera_forward := -player_camera.global_basis.z
-		facehugger_body.apply_impulse(camera_forward * IMPULSE_FORCE)
+		
+		if previous_host_character or facehugger_body.linear_velocity.length() < 2.5:
+			facehugger_body.apply_impulse(camera_forward * IMPULSE_FORCE)
 
 	var normalized_health = clamp(1.0 - (health / MAX_HEALTH), 0, 1)
 	red_screen_edges_ui.material.set("shader_parameter/vignette_intensity", normalized_health)

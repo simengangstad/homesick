@@ -11,7 +11,8 @@ const REGEN_PER_SECOND = 5.0
 @export var host_character: CrewMember = null
 @export var player_camera: Camera3D = null
 @export var facehugger_collider: CollisionShape3D = null
-@export var red_screen_edges_ui: ColorRect = null
+@export var red_vignette: ColorRect = null
+@export var black_vignette: ColorRect = null
 @export var game_manager: Node3D = null
 
 var previous_host_character: CrewMember = null
@@ -48,9 +49,10 @@ func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	assert(facehugger_collider)
 	assert(player_camera)
-	assert(red_screen_edges_ui)
-	
-	red_screen_edges_ui.visible = true  # it's not visible by default to avoid editor clutter
+	assert(red_vignette)
+	assert(black_vignette)
+
+	red_vignette.visible = true  # it's not visible by default to avoid editor clutter
 
 	# Add to player group for easy reference
 	add_to_group("player")
@@ -109,8 +111,14 @@ func _physics_process(delta: float) -> void:
 		health = 0
 		die()
 	var normalized_health = clamp(1.0 - (health / MAX_HEALTH), 0, 1)
-	red_screen_edges_ui.material.set("shader_parameter/vignette_intensity", normalized_health)
+	red_vignette.material.set("shader_parameter/vignette_intensity", normalized_health)
 
+	if host_character:
+		var normalized_host_health = clamp(1.0 - host_character.health / host_character.MAX_HEALTH, 0, 1)
+		black_vignette.material.set("shader_parameter/vignette_intensity", normalized_host_health)
+		black_vignette.visible = true
+	else:
+		black_vignette.visible = false
 
 
 	if not host_character:

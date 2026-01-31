@@ -17,6 +17,7 @@ func take_over_host(new_host: CharacterBody3D):
 	host_character = new_host
 	facehugger_body.reparent(new_host, true)
 	facehugger_body.rotation = Vector3.ZERO
+	player_camera.rotation = Vector3.ZERO
 	facehugger_body.position = Vector3.UP * 0.5  # TODO maybe don't hardcode relative camera transform
 	facehugger_collider.disabled = true
 	facehugger_body.freeze = true

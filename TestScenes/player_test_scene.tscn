@@ -29,7 +29,7 @@ size = Vector3(4, 4, 4)
 
 [node name="PlayerTestScene" type="Node3D" unique_id=1414123228]
 
-[node name="Facehugger" type="Node3D" parent="." unique_id=1248552414 node_paths=PackedStringArray("host_character", "player_camera")]
+[node name="PlayerController" type="Node3D" parent="." unique_id=1248552414 node_paths=PackedStringArray("host_character", "player_camera")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9860387, 0)
 script = ExtResource("1_7gqxh")
 host_character = NodePath("../ControllableHost")

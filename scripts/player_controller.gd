@@ -32,9 +32,12 @@ func _input(event) -> void:
 	if currently_switching_host:
 		# in animation
 		return
-	if event is InputEventMouseMotion:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		host_character.global_rotate(Vector3.DOWN, event.screen_relative.x * LOOK_SENSITIVITY)
 		player_camera.rotation.x -= event.screen_relative.y * LOOK_SENSITIVITY
+	
+	if event.is_action_pressed("ui_cancel"):
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
 func _physics_process(delta: float) -> void:
 	if not host_character:

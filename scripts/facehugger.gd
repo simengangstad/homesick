@@ -14,6 +14,7 @@ const REGEN_PER_SECOND = 5.0
 @export var red_vignette: ColorRect = null
 @export var black_vignette: ColorRect = null
 @export var game_manager: Node3D = null
+@onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
 
 var previous_host_character: CrewMember = null
 var health = MAX_HEALTH
@@ -52,6 +53,10 @@ func take_over_host(new_host: CrewMember):
 	facehugger_collider.disabled = true
 	freeze = true
 	host_changed.emit(host_character)
+
+	# Play audio when taking over host
+	if audio_stream_player:
+		audio_stream_player.play()
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)

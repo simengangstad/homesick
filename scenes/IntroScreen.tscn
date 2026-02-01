@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://bsg25c6minewc"]
+
+[ext_resource type="Script" uid="uid://cmidh8butebn6" path="res://scripts/intro_screen.gd" id="1_n8ope"]
+
+[sub_resource type="Theme" id="Theme_n8ope"]
+
+[sub_resource type="Theme" id="Theme_2cghm"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_2cghm"]
+font_size = 128
+
+[sub_resource type="SystemFont" id="SystemFont_n8ope"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_n8ope"]
+font = SubResource("SystemFont_n8ope")
+font_size = 58
+
+[node name="IntroScreen" type="CanvasLayer" unique_id=1489356315]
+script = ExtResource("1_n8ope")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1510111876]
+offset_right = 1927.0
+offset_bottom = 1161.0
+color = Color(0, 0, 0, 1)
+
+[node name="PanelContainer" type="PanelContainer" parent="Dim" unique_id=590820471]
+layout_mode = 0
+offset_right = 1927.0
+offset_bottom = 1073.0
+theme = SubResource("Theme_n8ope")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Dim/PanelContainer" unique_id=1280103134]
+layout_mode = 2
+theme = SubResource("Theme_2cghm")
+
+[node name="Title" type="Label" parent="Dim/PanelContainer/VBoxContainer" unique_id=1854418458]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Homesick"
+label_settings = SubResource("LabelSettings_2cghm")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Body" type="Label" parent="Dim/PanelContainer/VBoxContainer" unique_id=669805382]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "You are a facehugger stuck on an hostile ship. You must use the crew members on the ship to find your way to the bridge and steer the ship back to your home planet.
+
+You must jump from host to host. Your host takes damage from you over time. Stay too long and they die.
+
+Controls: 
+Space = Jump (detach)
+E = Interact
+"
+label_settings = SubResource("LabelSettings_n8ope")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Hint" type="Label" parent="Dim/PanelContainer/VBoxContainer" unique_id=83868224]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Press any key to begin"
+label_settings = SubResource("LabelSettings_n8ope")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2

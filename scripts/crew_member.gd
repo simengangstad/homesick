@@ -108,6 +108,12 @@ func _physics_process(delta: float) -> void:
 				print("CrewMember saw something suspicious: ", body)
 				_on_alert(body.global_position)
 
+		# If fleeing, alert other crew members to flee as well
+		if state == State.FLEEING and body is CrewMember and not body.attached_facehugger:
+			if body.state not in [State.ALERTED, State.FLEEING]:
+				print("Fleeing crew member alerting another crew member: ", body)
+				body._on_alert(alert_target_position)
+
 	# Always apply gravity - CharacterBody3D needs constant downward force to stay grounded
 	if not is_on_floor():
 		velocity += get_gravity() * delta

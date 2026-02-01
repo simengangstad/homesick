@@ -5,11 +5,11 @@
 [ext_resource type="Texture2D" uid="uid://ugm0n3w147ss" path="res://Assets/Sky/panorama_image.png" id="2_5vw27"]
 [ext_resource type="Script" uid="uid://cswkm1hk0t74l" path="res://scripts/gui.gd" id="3_1bvp3"]
 [ext_resource type="Shader" uid="uid://toh4pbdojlh6" path="res://GUI/skill_check.gdshader" id="3_h2yge"]
-[ext_resource type="PackedScene" uid="uid://0a1480lxr86n" path="res://scenes/Facehugger.tscn" id="6_7mycd"]
-[ext_resource type="PackedScene" uid="uid://ctlp6c0jtjcnl" path="res://scenes/task_area.tscn" id="6_272bh"]
+[ext_resource type="PackedScene" uid="uid://fyjqmt0ver4q" path="res://scenes/Facehugger.tscn" id="6_7mycd"]
+[ext_resource type="PackedScene" uid="uid://d1u2lygnau0nt" path="res://scenes/task_area.tscn" id="6_272bh"]
 [ext_resource type="Script" uid="uid://whxhwkrqsbqb" path="res://scripts/game_manager.gd" id="7_272bh"]
 [ext_resource type="PackedScene" uid="uid://bsg25c6minewc" path="res://scenes/IntroScreen.tscn" id="9_efxa6"]
-[ext_resource type="Script" uid="uid://buvb8if4f0t67" path="res://scripts/hud.gd" id="9_kek77"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="9_kek77"]
 [ext_resource type="AudioStream" uid="uid://cd45cieclonj" path="res://Assets/Sounds/Sci-fi/spaceEngineLow_001.ogg" id="10_4c57u"]
 [ext_resource type="PackedScene" uid="uid://dw0tipdyut1di" path="res://scenes/tasks/rapair.tscn" id="10_efxa6"]
 [ext_resource type="AudioStream" uid="uid://fg50iosufem1" path="res://Assets/Music/Sakte.mp3" id="10_ycdy4"]
@@ -300,6 +300,56 @@ skill_check_frequency = 5.0
 transform = Transform3D(1, 0, 1.1924875e-08, 0, 1, 0, -1.1924875e-08, 0, 1, 74.042336, -0.013725758, -4.9418435)
 task_difficulty = 3
 skill_check_frequency = 5.0
+
+[node name="Task Area13" parent="Tasks" unique_id=1292230106 instance=ExtResource("10_efxa6")]
+transform = Transform3D(-1, 0, -9.934765e-08, 0, 1, 0, 9.934765e-08, 0, -1, 61.78873, -0.013725758, 11.766481)
+task_difficulty = 3
+skill_check_frequency = 5.0
+
+[node name="Task Area14" parent="Tasks" unique_id=644321567 instance=ExtResource("10_efxa6")]
+transform = Transform3D(1.4305904e-07, 0, -1, 0, 1, 0, 1, 0, 1.4305904e-07, 67.470825, -0.013725758, 30.66211)
+task_difficulty = 3
+skill_check_frequency = 10.0
+
+[node name="Task Area15" parent="Tasks" unique_id=1725431387 instance=ExtResource("10_efxa6")]
+transform = Transform3D(1, 0, 1.8677042e-07, 0, 1, 0, -1.8677042e-07, 0, 1, 51.282234, -0.013725758, 44.304478)
+task_difficulty = 3
+skill_check_frequency = 10.0
+
+[node name="Task Area16" parent="Tasks" unique_id=1305551300 instance=ExtResource("10_efxa6")]
+transform = Transform3D(1, 0, 1.8677042e-07, 0, 1, 0, -1.8677042e-07, 0, 1, 65.54106, -0.013725758, 47.81558)
+task_difficulty = 3
+skill_check_frequency = 10.0
+
+[node name="Task Area17" parent="Tasks" unique_id=222152953 instance=ExtResource("10_efxa6")]
+transform = Transform3D(-2.3048182e-07, 0, 1, 0, 1, 0, -1, 0, -2.3048182e-07, 56.29427, -0.013725758, 62.905273)
+task_difficulty = 3
+skill_check_frequency = 10.0
+
+[node name="Task Area18" parent="Tasks" unique_id=537098586 instance=ExtResource("10_efxa6")]
+transform = Transform3D(3.179046e-07, 0, -1, 0, 1, 0, 1, 0, 3.179046e-07, 63.07641, -0.013725758, 64.2632)
+task_difficulty = 3
+skill_check_frequency = 10.0
+
+[node name="Task Area19" parent="Tasks" unique_id=256603050 instance=ExtResource("10_efxa6")]
+transform = Transform3D(1, 0, 3.61616e-07, 0, 1, 0, -3.61616e-07, 0, 1, 46.663746, -0.013725758, 77.20576)
+task_difficulty = 3
+skill_check_frequency = 10.0
+
+[node name="Task Area20" parent="Tasks" unique_id=1365284320 instance=ExtResource("10_efxa6")]
+transform = Transform3D(1, 0, 3.61616e-07, 0, 1, 0, -3.61616e-07, 0, 1, 60.106503, -0.013725758, 80.2382)
+task_difficulty = 3
+skill_check_frequency = 10.0
+
+[node name="Task Area21" parent="Tasks" unique_id=1356205181 instance=ExtResource("10_efxa6")]
+transform = Transform3D(1, 0, 3.61616e-07, 0, 1, 0, -3.61616e-07, 0, 1, 46.007248, -0.013725758, 90.86735)
+task_difficulty = 3
+skill_check_frequency = 10.0
+
+[node name="Task Area22" parent="Tasks" unique_id=333086087 instance=ExtResource("10_efxa6")]
+transform = Transform3D(1, 0, 3.61616e-07, 0, 1, 0, -3.61616e-07, 0, 1, 60.70049, -0.013725758, 96.46329)
+task_difficulty = 3
+skill_check_frequency = 10.0
 
 [node name="Sound" type="Node3D" parent="." unique_id=806732892]
 

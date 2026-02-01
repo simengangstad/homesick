@@ -34,17 +34,22 @@ var flee_timer: float = 0.0
 
 # Node references
 @onready var navigation_agent_3d: NavigationAgent3D = $NavigationAgent3D
+@onready var audio_stream_player_3d: AudioStreamPlayer3D = %AudioStreamPlayer3D
 
 # Signals
 signal health_changed(current: float, max: float)
 
 var attached_facehugger: FaceHugger = null
 
+# Footstep variables
+var footstep_distance_traveled: float = 0.0
+@export var steps_per_meter: float = 0.5 # How many steps per meter traveled
+
 # This is called by the facehugger when attaching
 func attach_facehugger(facehugger: FaceHugger) -> void:
 	attached_facehugger = facehugger
 	visible = false
-	
+
 	# Hack to look the correct way when taking over
 	# walk anim only rotates crew_animated
 	global_rotation = crew_animated.global_rotation
@@ -57,7 +62,7 @@ func detach_facehugger() -> void:
 	health = 0 # we want the character to die when we detach from it
 	visible = true
 
-# returns the damage taken	
+# returns the damage taken
 func take_damage(damage: float) -> float:
 	var health_before = health
 	health -= damage
@@ -85,7 +90,7 @@ func _ready() -> void:
 
 	# Connect to player alert signal (deferred to ensure all nodes ready)
 	call_deferred("connect_alert_signals")
-	
+
 	health_changed.emit(health, MAX_HEALTH)
 
 func connect_alert_signals() -> void:
@@ -156,6 +161,25 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
+	# Handle footstep sounds based on distance traveled
+	if is_on_floor():
+		var horizontal_velocity = Vector3(velocity.x, 0, velocity.z)
+		var speed = horizontal_velocity.length()
+
+		if speed > 0.1: # Only count steps if moving
+			# Track distance traveled
+			footstep_distance_traveled += speed * delta
+
+			# Calculate distance threshold for next step
+			var step_distance = 1.0 / steps_per_meter
+
+			if footstep_distance_traveled >= step_distance:
+				if audio_stream_player_3d:
+					audio_stream_player_3d.play()
+				footstep_distance_traveled = 0.0
+		else:
+			footstep_distance_traveled = 0.0 # Reset distance when not moving
+
 	# Rotate crew_animated to face velocity direction
 	if is_on_floor():
 		var horizontal_velocity = Vector3(velocity.x, 0, velocity.z)
@@ -174,7 +198,7 @@ func _on_fleeing(delta: float) -> void:
 	if vector_alert_to_crewmember.length() > FLEE_DISTANCE:
 		state = State.IDLE # far enough away
 		return
-	
+
 	flee_timer += delta
 	if flee_timer > flee_duration:
 		state = State.IDLE

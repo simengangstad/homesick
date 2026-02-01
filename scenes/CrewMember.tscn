@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://jcnxjhwmx8a7" path="res://scripts/crew_member.gd" id="1_ycu3g"]
 [ext_resource type="PackedScene" uid="uid://cbu6w44t6vokj" path="res://scenes/crew_model.tscn" id="2_2b6s5"]
+[ext_resource type="AudioStream" uid="uid://bpfq82ighyclx" path="res://Assets/Sounds/Sci-fi/impactMetal_000.ogg" id="3_dn6g2"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2b6s5"]
 radius = 0.48583984
@@ -84,6 +85,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.90980995, 0)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="crew_animated/VisionArea" unique_id=1574488690]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.277817)
 shape = SubResource("CylinderShape3D_2b6s5")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1840459810]
+unique_name_in_owner = true
+stream = ExtResource("3_dn6g2")
+unit_size = 5.0
 
 [connection signal="navigation_finished" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_navigation_finished"]
 [connection signal="velocity_computed" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_velocity_computed"]

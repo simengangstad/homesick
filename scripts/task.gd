@@ -79,8 +79,13 @@ func hide_interaction_prompt() -> void:
 		interaction_label.get_parent().visible = false
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("interact") and player_in_area and not task_active and not task_completed_flag:
-		start_task()
+	if event.is_action_pressed("interact") and player_in_area:
+		if task_active:
+			# Cancel task if already active
+			cancel_task()
+		elif not task_completed_flag:
+			# Start task if not completed
+			start_task()
 
 func start_task() -> void:
 	task_active = true

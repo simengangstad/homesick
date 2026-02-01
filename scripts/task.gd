@@ -39,6 +39,10 @@ func _ready() -> void:
 	# Create interaction prompt UI
 	create_interaction_prompt()
 
+	# Connect to facehugger host_changed signal
+	if face and face.has_signal("host_changed"):
+		face.host_changed.connect(_on_host_changed)
+
 func create_interaction_prompt() -> void:
 	# Create a simple interaction prompt (you may want to customize this)
 	var prompt_container = Control.new()
@@ -113,6 +117,12 @@ func _on_skill_check_failed() -> void:
 		face.emit_player_alert()
 
 	task_failed.emit()
+
+func _on_host_changed(new_host: CrewMember) -> void:
+	# Cancel task if player detaches from host
+	if new_host == null and task_active:
+		print("Player detached from host - cancelling task")
+		cancel_task()
 
 func complete_task() -> void:
 	task_active = false

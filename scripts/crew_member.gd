@@ -33,6 +33,9 @@ var visible_bodies = []
 # Node references
 @onready var navigation_agent_3d: NavigationAgent3D = $NavigationAgent3D
 
+# Signals
+signal health_changed(current: float, max: float)
+
 var attached_facehugger: FaceHugger = null
 
 # This is called by the facehugger when attaching
@@ -46,12 +49,16 @@ func detach_facehugger() -> void:
 	health = 0 # we want the character to die when we detach from it
 	visible = true
 
-# returns the damage taken
+# returns the damage taken	
 func take_damage(damage: float) -> float:
 	var health_before = health
 	health -= damage
 	if health <= 0:
 		health = 0
+
+	if health != health_before:
+		health_changed.emit(health, MAX_HEALTH)
+
 	var damage_taken = health_before - health
 	return damage_taken
 
@@ -70,6 +77,8 @@ func _ready() -> void:
 
 	# Connect to player alert signal (deferred to ensure all nodes ready)
 	call_deferred("connect_alert_signals")
+	
+	health_changed.emit(health, MAX_HEALTH)
 
 func connect_alert_signals() -> void:
 	# Connect directly to player's alert signal

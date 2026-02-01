@@ -23,8 +23,11 @@ var force_detach: bool = false
 # Task mode variables
 var movement_disabled: bool = false
 
-# Alert signal
+
+# Signal
 signal alert_player_position(player_position: Vector3)
+signal health_changed(current: float, max: float)
+signal host_changed(host: CrewMember)
 
 func die() -> void:
 	if is_alive:
@@ -48,6 +51,7 @@ func take_over_host(new_host: CrewMember):
 	position = Vector3.UP * 1.5 # TODO maybe don't hardcode relative camera transform
 	facehugger_collider.disabled = true
 	freeze = true
+	host_changed.emit(host_character)
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -63,6 +67,9 @@ func _ready() -> void:
 
 	# Connect to task area signals (deferred to ensure all nodes are ready)
 	call_deferred("connect_task_signals")
+	
+	health_changed.emit(health, MAX_HEALTH)
+	host_changed.emit(host_character)
 
 func _input(event) -> void:
 	if event.is_action_pressed("ui_cancel"):
@@ -90,6 +97,7 @@ func _physics_process(delta: float) -> void:
 		if previous_host_character:
 			previous_host_character.set_collision_layer_value(1, 0)
 		host_character = null
+		host_changed.emit(null)
 		facehugger_collider.disabled = false
 		freeze = false
 		reparent(get_tree().root)
@@ -112,6 +120,11 @@ func _physics_process(delta: float) -> void:
 
 	var delta_health = - DAMAGE_PER_SECOND * delta + amount_healed
 	health += delta_health
+	
+	var _last_health := MAX_HEALTH
+	if health != _last_health:
+		_last_health = health
+		health_changed.emit(health, MAX_HEALTH)
 
 	if health >= MAX_HEALTH:
 		health = MAX_HEALTH

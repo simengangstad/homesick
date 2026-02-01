@@ -1,0 +1,13 @@
+[gd_resource type="ParticleProcessMaterial" format=3 uid="uid://dkcp4xj0j1c2j"]
+
+[resource]
+lifetime_randomness = 0.41
+emission_shape = 1
+emission_sphere_radius = 0.1
+initial_velocity_max = 2.0
+gravity = Vector3(0, -7, 0)
+scale_min = 0.099999994
+scale_max = 0.5
+collision_mode = 1
+collision_friction = 0.0
+collision_bounce = 0.0

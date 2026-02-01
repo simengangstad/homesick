@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dw0tipdyut1di"]
+
+[ext_resource type="PackedScene" uid="uid://ctlp6c0jtjcnl" path="res://scenes/task_area.tscn" id="1_asbkr"]
+[ext_resource type="Material" uid="uid://dlyengmqb1u0u" path="res://scenes/particles/spark_sphere_material.tres" id="2_4ab71"]
+[ext_resource type="Material" uid="uid://dkcp4xj0j1c2j" path="res://scenes/particles/spark_material.tres" id="3_mdwe6"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_4ab71"]
+radius = 0.02
+height = 0.04
+radial_segments = 16
+rings = 8
+
+[node name="Task Area" unique_id=763477906 node_paths=PackedStringArray("gpu_particles_3d") instance=ExtResource("1_asbkr")]
+gpu_particles_3d = NodePath("GPUParticles3D")
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=2094924314]
+visible = false
+
+[node name="MeshInstance3D" parent="." index="1" unique_id=817976966]
+visible = false
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." index="2" unique_id=412550813]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8921137, 1.8311377, 0)
+material_override = ExtResource("2_4ab71")
+amount = 50
+lifetime = 3.0
+speed_scale = 0.5
+explosiveness = 0.27
+randomness = 1.0
+process_material = ExtResource("3_mdwe6")
+draw_pass_1 = SubResource("SphereMesh_4ab71")
+
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="." index="3" unique_id=528109885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="GPUParticlesCollisionBox3D" index="0" unique_id=839887827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9964485, 2.0102353, 0)

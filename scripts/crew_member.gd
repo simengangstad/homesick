@@ -1,7 +1,7 @@
 class_name CrewMember extends CharacterBody3D
 
 # Constants
-const MAX_HEALTH = 200.0
+const MAX_HEALTH = 300.0
 const FLEE_DISTANCE = 50.0
 
 @export var walk_speed: float = 1.5 # m/s - normal walking speed

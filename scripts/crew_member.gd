@@ -2,16 +2,18 @@ class_name CrewMember extends CharacterBody3D
 
 # Constants
 const MAX_HEALTH = 200.0
+const FLEE_DISTANCE = 50.0
 
 @export var walk_speed: float = 1.5 # m/s - normal walking speed
 @export var chase_speed: float = 4.0 # m/s - speed when chasing/alerted
+@export var flee_speed: float = 5.0 # m/s - speed when fleeing/alerted
 @export var search_speed: float = 0.75 # m/s - slower speed while searching
 @export var ALERT_RANGE = 100.0 # 5 meter alert detection range
 @export var combat_radius: float = 2.0 # Distance to enter combat state
 @onready var crew_animated: Node3D = %crew_animated
 
 # States
-enum State {IDLE, WAITING_TO_MOVE, MOVE, ALERTED, CHASING, SEARCHING, COMBAT, DEATH}
+enum State {IDLE, WAITING_TO_MOVE, MOVE, ALERTED, CHASING, SEARCHING, COMBAT, DEATH, FLEEING}
 var state: State = State.IDLE
 var health = MAX_HEALTH
 var is_alive: bool = true
@@ -138,6 +140,8 @@ func _physics_process(delta: float) -> void:
 				_on_combat()
 			State.DEATH:
 				_on_death()
+			State.FLEEING:
+				_on_fleeing()
 
 	move_and_slide()
 
@@ -150,8 +154,32 @@ func _physics_process(delta: float) -> void:
 func _on_alerted() -> void:
 	# Move towards the alert target position
 	navigation_agent_3d.target_position = alert_target_position
-	state = State.CHASING
-	print("Crew member now chasing player at: ", alert_target_position)
+	state = State.FLEEING
+	print("Crew member now fleeing player at: ", alert_target_position)
+
+func _on_fleeing() -> void:
+	# Fleeing away from the fixed alert position (don't continuously track player)
+	var vector_alert_to_crewmember = global_position - alert_target_position
+	if vector_alert_to_crewmember.length() > FLEE_DISTANCE:
+		state = State.IDLE  # far enough away
+		return
+	var flee_direction = vector_alert_to_crewmember.normalized()
+	var flee_target = global_position + flee_direction * FLEE_DISTANCE
+
+	# Ensure position is valid on navmesh
+	var valid_position = NavigationServer3D.map_get_closest_point(
+		navigation_agent_3d.get_navigation_map(),
+		flee_target
+	)
+	navigation_agent_3d.target_position = valid_position
+
+	# Navigate to current flee position
+	var current_position = global_transform.origin
+	var next_position = navigation_agent_3d.get_next_path_position()
+	var direction = (next_position - current_position).normalized()
+
+	# Flee quickly
+	navigation_agent_3d.velocity = direction * flee_speed
 
 func _on_chasing() -> void:
 	# Navigate to the fixed alert position (don't continuously track player)

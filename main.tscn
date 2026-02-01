@@ -311,6 +311,11 @@ transform = Transform3D(1.4305904e-07, 0, -1, 0, 1, 0, 1, 0, 1.4305904e-07, 67.4
 task_difficulty = 3
 skill_check_frequency = 10.0
 
+[node name="Task Area23" parent="Tasks" unique_id=1822759006 instance=ExtResource("10_efxa6")]
+transform = Transform3D(1, 0, 1.8677042e-07, 0, 1, 0, -1.8677042e-07, 0, 1, 50.670044, -0.013725758, 59.122128)
+task_difficulty = 3
+skill_check_frequency = 10.0
+
 [node name="Task Area15" parent="Tasks" unique_id=1725431387 instance=ExtResource("10_efxa6")]
 transform = Transform3D(1, 0, 1.8677042e-07, 0, 1, 0, -1.8677042e-07, 0, 1, 51.282234, -0.013725758, 44.304478)
 task_difficulty = 3

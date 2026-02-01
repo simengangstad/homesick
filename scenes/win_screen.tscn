@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bmd6h8itubvel"]
+
+[ext_resource type="Texture2D" uid="uid://ugm0n3w147ss" path="res://Assets/Sky/panorama_image.png" id="1_wv5lq"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_erk2x"]
+panorama = ExtResource("1_wv5lq")
+
+[sub_resource type="Sky" id="Sky_5vw27"]
+sky_material = SubResource("PanoramaSkyMaterial_erk2x")
+
+[sub_resource type="Environment" id="Environment_2l6cc"]
+background_mode = 2
+background_energy_multiplier = 0.1
+background_intensity = 10.0
+sky = SubResource("Sky_5vw27")
+tonemap_mode = 4
+glow_enabled = true
+glow_strength = 0.39
+glow_bloom = 0.06
+
+[sub_resource type="LabelSettings" id="LabelSettings_wv5lq"]
+font_size = 120
+
+[node name="WinScreen" type="Node3D" unique_id=2117042081]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=861980410]
+transform = Transform3D(1, 0, 0, 0, 0.36006194, 0.9329284, 0, -0.93292844, 0.36006194, -0.22880173, 47.450016, 57.590263)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1841137927]
+environment = SubResource("Environment_2l6cc")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=324880310]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1326691233]
+offset_right = 1920.0
+offset_bottom = 1081.0
+text = "You win!"
+label_settings = SubResource("LabelSettings_wv5lq")
+horizontal_alignment = 1
+vertical_alignment = 1

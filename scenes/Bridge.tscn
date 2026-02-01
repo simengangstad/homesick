@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://cs4q3qlmg7v0g" path="res://Assets/Sci-Fi corridor/SM_Wall_03.gltf" id="5_tk22a"]
 [ext_resource type="PackedScene" uid="uid://cf65wn87k3mxg" path="res://Assets/Sci-Fi corridor/SM_Wall_8.gltf" id="11_6hs6c"]
 [ext_resource type="PackedScene" uid="uid://bsg0tlbwbqpxy" path="res://Assets/Sci-Fi corridor/SM_Wall_9.gltf" id="19_6ridu"]
+[ext_resource type="PackedScene" uid="uid://d2defls4nfr47" path="res://Assets/Sci-Fi corridor/SM_Monitor_01_A3.gltf" id="22_4vbs3"]
+[ext_resource type="Script" uid="uid://cyav8dmoknka2" path="res://scripts/monitor.gd" id="22_ihr27"]
+[ext_resource type="PackedScene" uid="uid://bkj16i4wtta84" path="res://Assets/Sci-Fi corridor/SM_Monitor_01_A.gltf" id="23_y7quf"]
 [ext_resource type="PackedScene" uid="uid://3e8gimucp1l2" path="res://Assets/Sci-Fi corridor/SM_Floor_04_A2.gltf" id="52_mrfca"]
 [ext_resource type="PackedScene" uid="uid://dk8t62thwaxy1" path="res://Assets/Sci-Fi corridor/SM_Floor_04_A3.gltf" id="53_fhhe5"]
 [ext_resource type="PackedScene" uid="uid://dkprb6xlfwmbw" path="res://Assets/Sci-Fi corridor/SM_Floor_04_A5.gltf" id="55_mnb6n"]
@@ -21,6 +24,11 @@
 [ext_resource type="PackedScene" uid="uid://bx37kmpqxnqai" path="res://scenes/Door.tscn" id="108_nvimt"]
 [ext_resource type="PackedScene" uid="uid://crva1clorsef5" path="res://Assets/Sci-Fi corridor/SM_Door_03_D.gltf" id="124_2sf5d"]
 [ext_resource type="PackedScene" uid="uid://4qgvf3ctb54f" path="res://scenes/lamps/RectangularLamp.tscn" id="128_6wlpr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ihr27"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ihr27"]
+font_size = 40
 
 [node name="Bridge" type="Node3D" unique_id=805101939]
 
@@ -226,3 +234,32 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.0
 
 [node name="Lamp2" parent="Ceiling" unique_id=1109280480 instance=ExtResource("128_6wlpr")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.9999999, 0, -5.127)
+
+[node name="Monitor" type="Node3D" parent="." unique_id=1347895813]
+script = ExtResource("22_ihr27")
+
+[node name="SM_Monitor_01_A32" parent="Monitor" unique_id=2082016920 instance=ExtResource("22_4vbs3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0062954426, -1.1920929e-07, -6.2040067)
+
+[node name="SM_Monitor_01_A2" parent="Monitor" unique_id=1626044438 instance=ExtResource("23_y7quf")]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0.015511539, 1.1563874, -5.9657693)
+
+[node name="Area3D" type="Area3D" parent="Monitor" unique_id=1725824043]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.8, -5.9090495)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Monitor/Area3D" unique_id=408137187]
+shape = SubResource("BoxShape3D_ihr27")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Monitor" unique_id=2036456253]
+
+[node name="Label" type="Label" parent="Monitor/CanvasLayer" unique_id=1427792812]
+visible = false
+offset_right = 1920.0
+offset_bottom = 1081.0
+text = "Press E to set the coordinates for your home planet!"
+label_settings = SubResource("LabelSettings_ihr27")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="body_entered" from="Monitor/Area3D" to="Monitor" method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Monitor/Area3D" to="Monitor" method="_on_area_3d_body_exited"]

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bsg25c6minewc"]
 
 [ext_resource type="Script" uid="uid://cmidh8butebn6" path="res://scripts/intro_screen.gd" id="1_n8ope"]
+[ext_resource type="AudioStream" uid="uid://fg50iosufem1" path="res://Assets/Music/Sakte.mp3" id="2_2cghm"]
 
 [sub_resource type="Theme" id="Theme_n8ope"]
 
@@ -10,6 +11,7 @@
 font_size = 128
 
 [sub_resource type="SystemFont" id="SystemFont_n8ope"]
+subpixel_positioning = 0
 
 [sub_resource type="LabelSettings" id="LabelSettings_n8ope"]
 font = SubResource("SystemFont_n8ope")
@@ -17,6 +19,7 @@ font_size = 58
 
 [node name="IntroScreen" type="CanvasLayer" unique_id=1489356315]
 script = ExtResource("1_n8ope")
+intro_music = ExtResource("2_2cghm")
 
 [node name="Dim" type="ColorRect" parent="." unique_id=1510111876]
 offset_right = 1927.0

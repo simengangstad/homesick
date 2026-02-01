@@ -12,8 +12,8 @@
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52687454, 0, 0)
 
 [node name="VoxelGI" type="VoxelGI" parent="." unique_id=908923434]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.294228, 0, 0)
-size = Vector3(89.27344, 20, 35.63086)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.294228, 0, 9.627228)
+size = Vector3(89.27344, 20, 54.885315)
 data = ExtResource("2_wijl4")
 
 [node name="Corridor" parent="." unique_id=805101939 instance=ExtResource("3_e0an3")]

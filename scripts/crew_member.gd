@@ -104,8 +104,9 @@ func _physics_process(delta: float) -> void:
 				body_is_suspicious = true
 
 		if body_is_suspicious and is_on_floor():
-			print("CrewMember saw something suspicious: ", body)
-			_on_alert(body.global_position)
+			if state not in [State.ALERTED, State.FLEEING]:
+				print("CrewMember saw something suspicious: ", body)
+				_on_alert(body.global_position)
 
 	# Always apply gravity - CharacterBody3D needs constant downward force to stay grounded
 	if not is_on_floor():

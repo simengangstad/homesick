@@ -1,28 +1,71 @@
 [gd_resource type="AnimationNodeStateMachine" format=3 uid="uid://c42gecnmi2ja0"]
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ke5iy"]
+animation = &"Action Idle To Fight Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rk1x8"]
+animation = &"Dying"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ve1jp"]
 animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_60taw"]
+animation = &"Jogging"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8xuhe"]
 animation = &"Walking"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_60taw"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "velocity.x**2 + velocity.z ** 2 > 0.1"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ke5iy"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "velocity.x**2 + velocity.z ** 2 <= 0.1"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_rk1x8"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "velocity.length() > 2"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lp7vi"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "velocity.length() <= 2"
+
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ve1jp"]
 advance_mode = 2
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_60taw"]
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_a5yp4"]
 advance_mode = 2
-advance_expression = "velocity"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ke5iy"]
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qru0g"]
+xfade_time = 2.0
+advance_expression = "!is_in_combat"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ays1o"]
+xfade_time = 2.0
+advance_expression = "is_in_combat"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_x7kii"]
 advance_mode = 2
-advance_expression = "!velocity"
+advance_expression = "state == State.DEATH
+"
 
 [resource]
-states/End/position = Vector2(957.5, 87)
+"states/Action Idle To Fight Idle/node" = SubResource("AnimationNodeAnimation_ke5iy")
+"states/Action Idle To Fight Idle/position" = Vector2(541.0658, 232.66666)
+states/Dying/node = SubResource("AnimationNodeAnimation_rk1x8")
+states/Dying/position = Vector2(786.44446, 102.95108)
+states/End/position = Vector2(975.2778, 103.316864)
 states/Idle/node = SubResource("AnimationNodeAnimation_ve1jp")
 states/Idle/position = Vector2(541, 102)
-states/Start/position = Vector2(269.5, 59)
+states/Jogging/node = SubResource("AnimationNodeAnimation_60taw")
+states/Jogging/position = Vector2(541.29626, -141.11111)
+states/Start/position = Vector2(286.72223, 100.172844)
 states/Walking/node = SubResource("AnimationNodeAnimation_8xuhe")
 states/Walking/position = Vector2(539.5, -26)
-transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_ve1jp"), "Idle", "Walking", SubResource("AnimationNodeStateMachineTransition_60taw"), "Walking", "Idle", SubResource("AnimationNodeStateMachineTransition_ke5iy")]
-graph_offset = Vector2(-90, -205)
+transitions = ["Idle", "Walking", SubResource("AnimationNodeStateMachineTransition_60taw"), "Walking", "Idle", SubResource("AnimationNodeStateMachineTransition_ke5iy"), "Walking", "Jogging", SubResource("AnimationNodeStateMachineTransition_rk1x8"), "Jogging", "Walking", SubResource("AnimationNodeStateMachineTransition_lp7vi"), "Start", "Idle", SubResource("AnimationNodeStateMachineTransition_ve1jp"), "Dying", "End", SubResource("AnimationNodeStateMachineTransition_a5yp4"), "Action Idle To Fight Idle", "Idle", SubResource("AnimationNodeStateMachineTransition_qru0g"), "Idle", "Action Idle To Fight Idle", SubResource("AnimationNodeStateMachineTransition_ays1o"), "Idle", "Dying", SubResource("AnimationNodeStateMachineTransition_x7kii")]
+graph_offset = Vector2(162, -159)

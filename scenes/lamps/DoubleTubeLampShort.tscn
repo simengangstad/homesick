@@ -7,17 +7,21 @@
 [node name="SM_Lamp_06_B52" parent="." unique_id=1222642307 instance=ExtResource("1_14x3b")]
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=176556155]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4901161e-08, 0.10009368, 0.0897404)
-light_energy = 0.03
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4901161e-08, 0.28385252, 0.0897404)
+visible = false
+light_intensity_lumens = 10.0
+light_temperature = 5000.0
 light_indirect_energy = 0.0
 light_volumetric_fog_energy = 0.0
-light_size = 5.0
-omni_range = 1.0
+light_size = 0.2
+light_bake_mode = 1
 
 [node name="OmniLight3D8" type="OmniLight3D" parent="." unique_id=536446774]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4901161e-08, 0.10009368, -0.08719542)
-light_energy = 0.03
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4901161e-08, 0.28385252, -0.08719542)
+visible = false
+light_intensity_lumens = 10.0
+light_temperature = 5000.0
 light_indirect_energy = 0.0
 light_volumetric_fog_energy = 0.0
-light_size = 5.0
-omni_range = 1.0
+light_size = 0.2
+light_bake_mode = 1

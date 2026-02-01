@@ -1,6 +1,7 @@
 class_name FaceHugger extends RigidBody3D
 
 const SPEED = 5.0
+const SPRINT_SPEED = 8.0
 const JUMP_VELOCITY = 4.5
 const LOOK_SENSITIVITY = 0.001
 const IMPULSE_FORCE = 7.0
@@ -72,7 +73,7 @@ func _ready() -> void:
 
 	# Connect to task area signals (deferred to ensure all nodes are ready)
 	call_deferred("connect_task_signals")
-	
+
 	health_changed.emit(health, MAX_HEALTH)
 	host_changed.emit(host_character)
 
@@ -125,7 +126,7 @@ func _physics_process(delta: float) -> void:
 
 	var delta_health = - DAMAGE_PER_SECOND * delta + amount_healed
 	health += delta_health
-	
+
 	var _last_health := MAX_HEALTH
 	if health != _last_health:
 		_last_health = health
@@ -158,9 +159,13 @@ func _physics_process(delta: float) -> void:
 	if not movement_disabled:
 		var input_dir := Input.get_vector("move_left", "move_right", "move_forwards", "move_backwards")
 		var direction := (host_character.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+
+		# Determine movement speed based on sprint input
+		var current_speed = SPRINT_SPEED if Input.is_action_pressed("sprint") else SPEED
+
 		if direction:
-			host_character.velocity.x = direction.x * SPEED
-			host_character.velocity.z = direction.z * SPEED
+			host_character.velocity.x = direction.x * current_speed
+			host_character.velocity.z = direction.z * current_speed
 		else:
 			host_character.velocity.x = move_toward(host_character.velocity.x, 0, SPEED)
 			host_character.velocity.z = move_toward(host_character.velocity.z, 0, SPEED)

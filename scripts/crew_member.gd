@@ -43,7 +43,8 @@ var attached_facehugger: FaceHugger = null
 
 # Footstep variables
 var footstep_distance_traveled: float = 0.0
-@export var steps_per_meter: float = 0.5 # How many steps per meter traveled
+@export var walk_steps_per_meter: float = 1.0 # Steps per meter when walking
+@export var run_steps_per_meter: float = 0.5 # Steps per meter when running
 
 # This is called by the facehugger when attaching
 func attach_facehugger(facehugger: FaceHugger) -> void:
@@ -170,8 +171,12 @@ func _physics_process(delta: float) -> void:
 			# Track distance traveled
 			footstep_distance_traveled += speed * delta
 
+			# Interpolate steps per meter based on speed
+			var speed_factor = clamp((speed - walk_speed) / (flee_speed - walk_speed), 0.0, 1.0)
+			var current_steps_per_meter = lerp(walk_steps_per_meter, run_steps_per_meter, speed_factor)
+
 			# Calculate distance threshold for next step
-			var step_distance = 1.0 / steps_per_meter
+			var step_distance = 1.0 / current_steps_per_meter
 
 			if footstep_distance_traveled >= step_distance:
 				if audio_stream_player_3d:

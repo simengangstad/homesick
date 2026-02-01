@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bxby3apsgxlug"]
 
+[ext_resource type="Script" uid="uid://cqjlwmax57owj" path="res://map.gd" id="1_71pa8"]
 [ext_resource type="PackedScene" uid="uid://dgixw0xo4kv6" path="res://scenes/Wing1.tscn" id="1_e0an3"]
 [ext_resource type="VoxelGIData" uid="uid://c2i62wcwut7ct" path="res://scenes/lamps/map.VoxelGI_data.res" id="2_wijl4"]
 [ext_resource type="PackedScene" uid="uid://1jkthg7l7d66" path="res://scenes/corridors/Corridor1.tscn" id="3_e0an3"]
@@ -8,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bma4xntajasff" path="res://scenes/Wing2.tscn" id="6_iw27f"]
 
 [node name="Map" type="Node3D" unique_id=2005482293]
+script = ExtResource("1_71pa8")
 
 [node name="Wing1" parent="." unique_id=919384817 groups=["navigation_mesh_source_group"] instance=ExtResource("1_e0an3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52687454, 0, 0)
@@ -28,3 +30,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.3, 0, 24.675)
 
 [node name="EngineRoom" parent="." unique_id=1729730701 instance=ExtResource("6_iw27f")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 59.7, 0, 106.75)
+
+[connection signal="bridge_win_game" from="Bridge" to="." method="_on_bridge_bridge_win_game"]

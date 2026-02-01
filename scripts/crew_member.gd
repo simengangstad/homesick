@@ -29,6 +29,8 @@ var is_alerted: bool = false
 var alert_target_position: Vector3 = Vector3.ZERO
 var face: Node3D = null
 var visible_bodies = []
+var flee_duration: float = 10.0
+var flee_timer: float = 0.0
 
 # Node references
 @onready var navigation_agent_3d: NavigationAgent3D = $NavigationAgent3D
@@ -93,6 +95,7 @@ func _on_alert(player_position: Vector3) -> void:
 	is_alerted = true
 	alert_target_position = player_position
 	state = State.ALERTED
+	flee_timer = 0.0
 
 func _physics_process(delta: float) -> void:
 	if health <= 0 and state != State.DEATH and is_on_floor():
@@ -143,7 +146,7 @@ func _physics_process(delta: float) -> void:
 			State.DEATH:
 				_on_death()
 			State.FLEEING:
-				_on_fleeing()
+				_on_fleeing(delta)
 
 	move_and_slide()
 
@@ -159,12 +162,18 @@ func _on_alerted() -> void:
 	state = State.FLEEING
 	print("Crew member now fleeing player at: ", alert_target_position)
 
-func _on_fleeing() -> void:
+func _on_fleeing(delta: float) -> void:
 	# Fleeing away from the fixed alert position (don't continuously track player)
 	var vector_alert_to_crewmember = global_position - alert_target_position
 	if vector_alert_to_crewmember.length() > FLEE_DISTANCE:
 		state = State.IDLE # far enough away
 		return
+	
+	flee_timer += delta
+	if flee_timer > flee_duration:
+		state = State.IDLE
+		return
+
 	var flee_direction = vector_alert_to_crewmember.normalized()
 	var flee_target = global_position + flee_direction * FLEE_DISTANCE
 

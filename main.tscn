@@ -6,10 +6,10 @@
 [ext_resource type="Script" uid="uid://cswkm1hk0t74l" path="res://scripts/gui.gd" id="3_1bvp3"]
 [ext_resource type="Shader" uid="uid://toh4pbdojlh6" path="res://GUI/skill_check.gdshader" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://0a1480lxr86n" path="res://scenes/Facehugger.tscn" id="6_7mycd"]
-[ext_resource type="PackedScene" uid="uid://ctlp6c0jtjcnl" path="res://scenes/task_area.tscn" id="6_272bh"]
+[ext_resource type="PackedScene" uid="uid://d1u2lygnau0nt" path="res://scenes/task_area.tscn" id="6_272bh"]
 [ext_resource type="Script" uid="uid://whxhwkrqsbqb" path="res://scripts/game_manager.gd" id="7_272bh"]
 [ext_resource type="PackedScene" uid="uid://bsg25c6minewc" path="res://scenes/IntroScreen.tscn" id="9_efxa6"]
-[ext_resource type="Script" uid="uid://buvb8if4f0t67" path="res://scripts/hud.gd" id="9_kek77"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="9_kek77"]
 [ext_resource type="AudioStream" uid="uid://cd45cieclonj" path="res://Assets/Sounds/Sci-fi/spaceEngineLow_001.ogg" id="10_4c57u"]
 [ext_resource type="PackedScene" uid="uid://dw0tipdyut1di" path="res://scenes/tasks/rapair.tscn" id="10_efxa6"]
 
@@ -141,13 +141,14 @@ game_manager = NodePath("../GameManager")
 [node name="Task Area" parent="." unique_id=763477906 instance=ExtResource("6_272bh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.814232, 1.4769665, -4.6680737)
 
-[node name="GameManager" type="Node3D" parent="." unique_id=21319148 node_paths=PackedStringArray("you_died_screen", "skill_check_canvas_layer", "hud")]
+[node name="GameManager" type="Node3D" parent="." unique_id=21319148 node_paths=PackedStringArray("you_died_screen", "skill_check_canvas_layer", "hud", "facehugger")]
 unique_name_in_owner = true
 script = ExtResource("7_272bh")
 you_died_screen = NodePath("YouDiedScreen")
 skill_check_canvas_layer = NodePath("../SkillCheckCanvasLayer")
 intro_screen_scene = ExtResource("9_efxa6")
 hud = NodePath("../HUD")
+facehugger = NodePath("../Facehugger")
 
 [node name="YouDiedScreen" type="CanvasLayer" parent="GameManager" unique_id=1705867021]
 visible = false
@@ -283,3 +284,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98.6722, 4.7246275, 5.7448635
 stream = ExtResource("10_4c57u")
 unit_size = 5.0
 autoplay = true
+
+[connection signal="map_win_game" from="NavigationRegion3D/Map" to="GameManager" method="_on_map_map_win_game"]

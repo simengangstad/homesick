@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://1nvyn4nn5jbr"]
 
+[ext_resource type="Script" uid="uid://c1pqbid0v2wt4" path="res://scenes/bridge.gd" id="1_ew2ix"]
 [ext_resource type="PackedScene" uid="uid://dl8pokmgpp2ta" path="res://Assets/Sci-Fi corridor/SM_Wall_01.gltf" id="2_uribm"]
 [ext_resource type="PackedScene" uid="uid://cs4q3qlmg7v0g" path="res://Assets/Sci-Fi corridor/SM_Wall_03.gltf" id="5_tk22a"]
 [ext_resource type="PackedScene" uid="uid://cf65wn87k3mxg" path="res://Assets/Sci-Fi corridor/SM_Wall_8.gltf" id="11_6hs6c"]
@@ -31,6 +32,7 @@
 font_size = 40
 
 [node name="Bridge" type="Node3D" unique_id=805101939]
+script = ExtResource("1_ew2ix")
 
 [node name="Wall" type="Node3D" parent="." unique_id=1443816755]
 
@@ -261,5 +263,6 @@ label_settings = SubResource("LabelSettings_ihr27")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[connection signal="monitor_win_game" from="Monitor" to="." method="_on_monitor_monitor_win_game"]
 [connection signal="body_entered" from="Monitor/Area3D" to="Monitor" method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="Monitor/Area3D" to="Monitor" method="_on_area_3d_body_exited"]

@@ -115,11 +115,11 @@ func _physics_process(delta: float) -> void:
 		health = 0
 		die()
 	var normalized_health = clamp(1.0 - (health / MAX_HEALTH), 0, 1)
-	red_vignette.material.set("shader_parameter/vignette_intensity", normalized_health)
+	red_vignette.material.set("shader_parameter/vignette_intensity", normalized_health**2)
 
 	if host_character:
 		var normalized_host_health = clamp(1.0 - host_character.health / host_character.MAX_HEALTH, 0, 1)
-		black_vignette.material.set("shader_parameter/vignette_intensity", normalized_host_health)
+		black_vignette.material.set("shader_parameter/vignette_intensity", normalized_host_health**2)
 		black_vignette.visible = true
 	else:
 		black_vignette.visible = false

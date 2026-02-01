@@ -123,6 +123,24 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75.27675, 0.1539774, 48.15034
 [node name="6" parent="Crew" unique_id=933598856 instance=ExtResource("2_0xm2m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.540543, 0.42414308, 66.02987)
 
+[node name="7" parent="Crew" unique_id=1164459937 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.540543, 0.42414308, 89.37086)
+
+[node name="8" parent="Crew" unique_id=620085320 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.79275, 0.42414308, 89.37086)
+
+[node name="9" parent="Crew" unique_id=1377043579 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.79275, 0.42414308, 82.67944)
+
+[node name="10" parent="Crew" unique_id=255758117 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67.38846, 0.42414308, 75.67851)
+
+[node name="11" parent="Crew" unique_id=2091103943 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67.38846, 0.42414308, 57.525253)
+
+[node name="12" parent="Crew" unique_id=1784334391 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67.38846, 0.42414308, 34.716385)
+
 [node name="SkillCheckCanvasLayer" type="CanvasLayer" parent="." unique_id=1807624825]
 visible = false
 script = ExtResource("3_1bvp3")

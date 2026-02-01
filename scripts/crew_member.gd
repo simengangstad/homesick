@@ -113,8 +113,12 @@ func _physics_process(delta: float) -> void:
 			print("CrewMember saw something suspicious: ", body)
 			_on_alert(body.global_position)
 
+	# Always apply gravity - CharacterBody3D needs constant downward force to stay grounded
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+	else:
+		# Reset vertical velocity when on floor to prevent accumulation
+		velocity.y = 0
 
 	if is_on_floor():
 		match state:
@@ -263,8 +267,9 @@ func _on_move():
 	navigation_agent_3d.velocity = direction * walk_speed
 
 func _on_navigation_agent_3d_velocity_computed(safe_velocity: Vector3) -> void:
-	if is_on_floor():
-		velocity = safe_velocity
+	# Only update horizontal velocity from NavigationAgent, preserve vertical velocity for gravity
+	velocity.x = safe_velocity.x
+	velocity.z = safe_velocity.z
 
 func _on_vision_area_body_exited(body: Node3D) -> void:
 	if body not in visible_bodies:

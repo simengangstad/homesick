@@ -37,6 +37,10 @@ func die() -> void:
 func take_over_host(new_host: CrewMember):
 	assert(new_host)
 	host_character = new_host
+
+	# Reset the host's velocity to prevent bobbing
+	host_character.velocity = Vector3.ZERO
+
 	host_character.attach_facehugger(self )
 	reparent(new_host)
 	rotation = Vector3.ZERO
@@ -116,11 +120,11 @@ func _physics_process(delta: float) -> void:
 		health = 0
 		die()
 	var normalized_health = clamp(1.0 - (health / MAX_HEALTH), 0, 1)
-	red_vignette.material.set("shader_parameter/vignette_intensity", normalized_health**2)
+	red_vignette.material.set("shader_parameter/vignette_intensity", normalized_health ** 2)
 
 	if host_character:
 		var normalized_host_health = clamp(1.0 - host_character.health / host_character.MAX_HEALTH, 0, 1)
-		black_vignette.material.set("shader_parameter/vignette_intensity", normalized_host_health**2)
+		black_vignette.material.set("shader_parameter/vignette_intensity", normalized_host_health ** 2)
 		black_vignette.visible = true
 	else:
 		black_vignette.visible = false

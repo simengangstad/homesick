@@ -9,8 +9,6 @@
 [ext_resource type="PackedScene" uid="uid://ctlp6c0jtjcnl" path="res://scenes/task_area.tscn" id="6_272bh"]
 [ext_resource type="Script" uid="uid://whxhwkrqsbqb" path="res://scripts/game_manager.gd" id="7_272bh"]
 [ext_resource type="Script" uid="uid://buvb8if4f0t67" path="res://scripts/hud.gd" id="9_kek77"]
-[ext_resource type="PackedScene" uid="uid://dw0tipdyut1di" path="res://scenes/tasks/rapair.tscn" id="10_4c57u"]
-[ext_resource type="PackedScene" uid="uid://dw0tipdyut1di" path="res://scenes/tasks/rapair.tscn" id="9_kek77"]
 [ext_resource type="AudioStream" uid="uid://cd45cieclonj" path="res://Assets/Sounds/Sci-fi/spaceEngineLow_001.ogg" id="10_4c57u"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_7mycd"]
@@ -219,51 +217,51 @@ show_percentage = false
 
 [node name="Tasks" type="Node3D" parent="." unique_id=744576812]
 
-[node name="Task Area2" parent="Tasks" unique_id=802267556 instance=ExtResource("10_4c57u")]
+[node name="Task Area2" parent="Tasks" unique_id=802267556]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 23.182089, -0.0074466467, -0.7553029)
 
-[node name="Task Area3" parent="Tasks" unique_id=1459700461 instance=ExtResource("10_4c57u")]
+[node name="Task Area3" parent="Tasks" unique_id=1459700461]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 13.483322, -0.013725758, -2.9705248)
 
-[node name="Task Area4" parent="Tasks" unique_id=84796611 instance=ExtResource("10_4c57u")]
+[node name="Task Area4" parent="Tasks" unique_id=84796611]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 18.111088, -0.013725758, -7.2138295)
 task_difficulty = 2
 
-[node name="Task Area5" parent="Tasks" unique_id=918890429 instance=ExtResource("10_4c57u")]
+[node name="Task Area5" parent="Tasks" unique_id=918890429]
 transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 22.5173, -0.013725758, -14.783472)
 task_difficulty = 2
 
-[node name="Task Area6" parent="Tasks" unique_id=257496042 instance=ExtResource("10_4c57u")]
+[node name="Task Area6" parent="Tasks" unique_id=257496042]
 transform = Transform3D(-4.371138e-08, 0, -1, 0, 1, 0, 1, 0, -4.371138e-08, 32.911438, -0.013725758, 2.9317532)
 task_difficulty = 2
 skill_check_frequency = 4.0
 
-[node name="Task Area7" parent="Tasks" unique_id=1014743426 instance=ExtResource("10_4c57u")]
+[node name="Task Area7" parent="Tasks" unique_id=1014743426]
 transform = Transform3D(-1, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -1, 43.28298, -0.013725758, -4.750871)
 task_difficulty = 2
 skill_check_frequency = 4.0
 
-[node name="Task Area8" parent="Tasks" unique_id=1737211602 instance=ExtResource("10_4c57u")]
+[node name="Task Area8" parent="Tasks" unique_id=1737211602]
 transform = Transform3D(-4.371138e-08, 0, -1, 0, 1, 0, 1, 0, -4.371138e-08, 52.140594, -0.013725758, -13.224352)
 task_difficulty = 2
 skill_check_frequency = 4.0
 
-[node name="Task Area9" parent="Tasks" unique_id=401235628 instance=ExtResource("10_4c57u")]
+[node name="Task Area9" parent="Tasks" unique_id=401235628]
 transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 68.04814, -0.013725758, -6.7106657)
 task_difficulty = 3
 skill_check_frequency = 4.0
 
-[node name="Task Area10" parent="Tasks" unique_id=367229513 instance=ExtResource("10_4c57u")]
+[node name="Task Area10" parent="Tasks" unique_id=367229513]
 transform = Transform3D(-4.371138e-08, 0, -1, 0, 1, 0, 1, 0, -4.371138e-08, 52.05021, -0.013725758, 1.8019547)
 task_difficulty = 3
 skill_check_frequency = 5.0
 
-[node name="Task Area11" parent="Tasks" unique_id=883747825 instance=ExtResource("10_4c57u")]
+[node name="Task Area11" parent="Tasks" unique_id=883747825]
 transform = Transform3D(1.1920929e-07, 0, 1, 0, 1, 0, -1, 0, 1.1920929e-07, 68.40968, -0.013725758, 4.917848)
 task_difficulty = 3
 skill_check_frequency = 5.0
 
-[node name="Task Area12" parent="Tasks" unique_id=1776313786 instance=ExtResource("10_4c57u")]
+[node name="Task Area12" parent="Tasks" unique_id=1776313786]
 transform = Transform3D(1, 0, 1.1924875e-08, 0, 1, 0, -1.1924875e-08, 0, 1, 74.042336, -0.013725758, -4.9418435)
 task_difficulty = 3
 skill_check_frequency = 5.0

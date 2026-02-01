@@ -1,8 +1,14 @@
 [gd_scene format=3 uid="uid://bxby3apsgxlug"]
 
 [ext_resource type="PackedScene" uid="uid://dgixw0xo4kv6" path="res://scenes/Wing.tscn" id="1_e0an3"]
+[ext_resource type="VoxelGIData" uid="uid://c2i62wcwut7ct" path="res://scenes/lamps/map.VoxelGI_data.res" id="2_wijl4"]
 
 [node name="Map" type="Node3D" unique_id=2005482293]
 
 [node name="LeftWing" parent="." unique_id=919384817 groups=["navigation_mesh_source_group"] instance=ExtResource("1_e0an3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52687454, 0, 0)
+
+[node name="VoxelGI" type="VoxelGI" parent="." unique_id=908923434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.294228, 0, 0)
+size = Vector3(89.27344, 20, 35.63086)
+data = ExtResource("2_wijl4")

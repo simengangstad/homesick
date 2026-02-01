@@ -4,21 +4,27 @@
 
 [node name="Light1" type="Node3D" unique_id=254448035]
 
-[node name="SM_Lamp_06_B32" parent="." unique_id=1444256311 instance=ExtResource("2_lwvqt")]
+[node name="SM_Lamp_06_B32" parent="." unique_id=1085541115 instance=ExtResource("2_lwvqt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0012949705, 0, 0)
 
 [node name="OmniLight3D12" type="OmniLight3D" parent="." unique_id=1130015414]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005935222, 0.10009368, 0.007711336)
-light_energy = 1.152
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005935222, 0.3065132, 0.007711336)
+visible = false
+light_intensity_lumens = 10.0
+light_temperature = 6000.0
+light_color = Color(1, 0.9325, 0.90999997, 1)
 light_indirect_energy = 0.0
 light_volumetric_fog_energy = 0.0
-light_size = 3.0
-omni_range = 1.0
+light_size = 0.2
+light_bake_mode = 1
 
 [node name="OmniLight3D13" type="OmniLight3D" parent="." unique_id=1954016264]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005935222, 0.10009368, -0.16922449)
-light_energy = 1.152
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005935222, 0.3065132, -0.16922449)
+visible = false
+light_intensity_lumens = 10.0
+light_temperature = 6000.0
+light_color = Color(1, 0.9325, 0.90999997, 1)
 light_indirect_energy = 0.0
 light_volumetric_fog_energy = 0.0
-light_size = 3.0
-omni_range = 1.0
+light_size = 0.2
+light_bake_mode = 1

@@ -1,13 +1,14 @@
 class_name FaceHugger extends RigidBody3D
 
 const SPEED = 5.0
-const SPRINT_SPEED = 8.0
+const SPRINT_SPEED = 6.0
 const JUMP_VELOCITY = 4.5
 const LOOK_SENSITIVITY = 0.001
 const IMPULSE_FORCE = 7.0
 const MAX_HEALTH = 50.0
 const DAMAGE_PER_SECOND = 10.0
 const REGEN_PER_SECOND = 5.0
+const SPRINT_DAMAGE_MULTIPLIER = 3.0 # Extra damage when sprinting
 
 @export var host_character: CrewMember = null
 @export var player_camera: Camera3D = null
@@ -117,6 +118,11 @@ func _physics_process(delta: float) -> void:
 	var amount_healed = 0.0
 	if host_character:
 		var amount_attempted_healed = DAMAGE_PER_SECOND * delta
+
+		# Apply extra damage when sprinting
+		if Input.is_action_pressed("sprint"):
+			amount_attempted_healed *= SPRINT_DAMAGE_MULTIPLIER
+
 		if health < MAX_HEALTH:
 			amount_attempted_healed += REGEN_PER_SECOND * delta
 

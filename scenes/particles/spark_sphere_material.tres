@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dlyengmqb1u0u"]
+
+[resource]
+emission_enabled = true
+emission = Color(1.697393, 1.6530988, 1.0329787, 1)
+emission_energy_multiplier = 16.0

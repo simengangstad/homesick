@@ -7,14 +7,16 @@ signal task_completed
 signal task_failed
 
  # Export variables for task configuration
-@export var task_difficulty: int = 1  # 1-5 scale
+@export var task_difficulty: int = 1 # 1-5 scale
 @export var required_successes: int = 3
-@export var skill_check_frequency: float = 2.0  # seconds between checks
+@export var skill_check_frequency: float = 2.0 # seconds between checks
 @export var interaction_prompt: String = "Press E to start task"
+@export var gpu_particles_3d: GPUParticles3D = null
 
 # Internal state
 var player_in_area: bool = false
 var task_active: bool = false
+var task_completed_flag: bool = false
 var success_count: int = 0
 var face: Node3D = null
 var gui_controller: CanvasLayer = null
@@ -25,18 +27,18 @@ var interaction_label: Label = null
 func _ready() -> void:
 	# Add to task areas group for easy reference
 	add_to_group("task_areas")
-	
+
 	# Connect area signals
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
-	
+
 	# Find references to other systems (with fallback)
 	face = get_tree().get_first_node_in_group("player")
 	gui_controller = get_tree().get_first_node_in_group("gui")
-	
+
 	# Create interaction prompt UI
 	create_interaction_prompt()
-	
+
 	# Connect to GUI signals when available
 	if gui_controller:
 		gui_controller.skill_check_success.connect(_on_skill_check_success)
@@ -57,7 +59,8 @@ func _on_body_entered(body: Node3D) -> void:
 	# Check if body is the player's host character
 	if face and face.host_character and body == face.host_character:
 		player_in_area = true
-		show_interaction_prompt()
+		if not task_completed_flag:
+			show_interaction_prompt()
 
 func _on_body_exited(body: Node3D) -> void:
 	# Check if body is the player's host character
@@ -76,17 +79,17 @@ func hide_interaction_prompt() -> void:
 		interaction_label.get_parent().visible = false
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("interact") and player_in_area and not task_active:
+	if event.is_action_pressed("interact") and player_in_area and not task_active and not task_completed_flag:
 		start_task()
 
 func start_task() -> void:
 	task_active = true
 	success_count = 0
 	hide_interaction_prompt()
-	
+
 	# Signal to disable player movement
 	task_started.emit()
-	
+
 	# Signal GUI to start skill checks
 	if gui_controller:
 		gui_controller.start_task_mode(task_difficulty, skill_check_frequency)
@@ -94,37 +97,41 @@ func start_task() -> void:
 func _on_skill_check_success() -> void:
 	success_count += 1
 	print("Task progress: ", success_count, "/", required_successes)
-	
+
 	if success_count >= required_successes:
 		complete_task()
 
 func _on_skill_check_failed() -> void:
 	print("Skill check failed! Alerting crew members...")
-	
+
 	# Tell player controller to emit alert
 	if face:
 		face.emit_player_alert()
-	
+
 	task_failed.emit()
 
 func complete_task() -> void:
 	task_active = false
+	task_completed_flag = true
 	print("Task completed successfully!")
 	task_completed.emit()
-	
+
+	# Stop particle effect if it exists
+	if gpu_particles_3d:
+		gpu_particles_3d.emitting = false
+
 	# Signal GUI to stop skill checks
 	if gui_controller:
 		gui_controller.end_task_mode()
-	
-	# Show interaction prompt again if player still in area
-	if player_in_area:
-		show_interaction_prompt()
+
+	# Hide interaction prompt permanently
+	hide_interaction_prompt()
 
 func cancel_task() -> void:
 	task_active = false
 	success_count = 0
 	task_failed.emit()
-	
+
 	# Signal GUI to stop skill checks
 	if gui_controller:
 		gui_controller.end_task_mode()

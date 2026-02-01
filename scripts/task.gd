@@ -39,10 +39,9 @@ func _ready() -> void:
 	# Create interaction prompt UI
 	create_interaction_prompt()
 
-	# Connect to GUI signals when available
-	if gui_controller:
-		gui_controller.skill_check_success.connect(_on_skill_check_success)
-		gui_controller.skill_check_failed.connect(_on_skill_check_failed)
+	# Connect to facehugger host_changed signal
+	if face and face.has_signal("host_changed"):
+		face.host_changed.connect(_on_host_changed)
 
 func create_interaction_prompt() -> void:
 	# Create a simple interaction prompt (you may want to customize this)
@@ -95,8 +94,12 @@ func start_task() -> void:
 	# Signal to disable player movement
 	task_started.emit()
 
-	# Signal GUI to start skill checks
+	# Connect to GUI signals for this task instance
 	if gui_controller:
+		if not gui_controller.skill_check_success.is_connected(_on_skill_check_success):
+			gui_controller.skill_check_success.connect(_on_skill_check_success)
+		if not gui_controller.skill_check_failed.is_connected(_on_skill_check_failed):
+			gui_controller.skill_check_failed.connect(_on_skill_check_failed)
 		gui_controller.start_task_mode(task_difficulty, skill_check_frequency)
 
 func _on_skill_check_success() -> void:
@@ -115,6 +118,12 @@ func _on_skill_check_failed() -> void:
 
 	task_failed.emit()
 
+func _on_host_changed(new_host: CrewMember) -> void:
+	# Cancel task if player detaches from host
+	if new_host == null and task_active:
+		print("Player detached from host - cancelling task")
+		cancel_task()
+
 func complete_task() -> void:
 	task_active = false
 	task_completed_flag = true
@@ -125,8 +134,12 @@ func complete_task() -> void:
 	if gpu_particles_3d:
 		gpu_particles_3d.emitting = false
 
-	# Signal GUI to stop skill checks
+	# Disconnect from GUI signals
 	if gui_controller:
+		if gui_controller.skill_check_success.is_connected(_on_skill_check_success):
+			gui_controller.skill_check_success.disconnect(_on_skill_check_success)
+		if gui_controller.skill_check_failed.is_connected(_on_skill_check_failed):
+			gui_controller.skill_check_failed.disconnect(_on_skill_check_failed)
 		gui_controller.end_task_mode()
 
 	# Hide interaction prompt permanently
@@ -137,6 +150,10 @@ func cancel_task() -> void:
 	success_count = 0
 	task_failed.emit()
 
-	# Signal GUI to stop skill checks
+	# Disconnect from GUI signals
 	if gui_controller:
+		if gui_controller.skill_check_success.is_connected(_on_skill_check_success):
+			gui_controller.skill_check_success.disconnect(_on_skill_check_success)
+		if gui_controller.skill_check_failed.is_connected(_on_skill_check_failed):
+			gui_controller.skill_check_failed.disconnect(_on_skill_check_failed)
 		gui_controller.end_task_mode()

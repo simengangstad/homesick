@@ -37,11 +37,11 @@ func die() -> void:
 func take_over_host(new_host: CrewMember):
 	assert(new_host)
 	host_character = new_host
-	host_character.attach_facehugger(self)
+	host_character.attach_facehugger(self )
 	reparent(new_host)
 	rotation = Vector3.ZERO
 	player_camera.rotation = Vector3.ZERO
-	position = Vector3.UP * 1.5  # TODO maybe don't hardcode relative camera transform
+	position = Vector3.UP * 1.5 # TODO maybe don't hardcode relative camera transform
 	facehugger_collider.disabled = true
 	freeze = true
 
@@ -52,11 +52,11 @@ func _ready() -> void:
 	assert(red_vignette)
 	assert(black_vignette)
 
-	red_vignette.visible = true  # it's not visible by default to avoid editor clutter
+	red_vignette.visible = true # it's not visible by default to avoid editor clutter
 
 	# Add to player group for easy reference
 	add_to_group("player")
-	
+
 	# Connect to task area signals (deferred to ensure all nodes are ready)
 	call_deferred("connect_task_signals")
 
@@ -72,6 +72,7 @@ func _input(event) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		character.global_rotate(Vector3.DOWN, event.screen_relative.x * LOOK_SENSITIVITY)
 		player_camera.rotation.x -= event.screen_relative.y * LOOK_SENSITIVITY
+		player_camera.rotation.x = clamp(player_camera.rotation.x, -1.5, 1.5)
 
 
 func _physics_process(delta: float) -> void:
@@ -89,7 +90,7 @@ func _physics_process(delta: float) -> void:
 		freeze = false
 		reparent(get_tree().root)
 		var camera_forward := -player_camera.global_basis.z
-		
+
 		if previous_host_character or linear_velocity.length() < 2.5:
 			var impulse_force = IMPULSE_FORCE / 2 if force_detach else IMPULSE_FORCE
 			apply_impulse(camera_forward * impulse_force)
@@ -100,17 +101,17 @@ func _physics_process(delta: float) -> void:
 		var amount_attempted_healed = DAMAGE_PER_SECOND * delta
 		if health < MAX_HEALTH:
 			amount_attempted_healed += REGEN_PER_SECOND * delta
-		
+
 		amount_healed += host_character.take_damage(amount_attempted_healed)
 		if not host_character.is_alive:
 			force_detach = true
 
-	var delta_health = -DAMAGE_PER_SECOND * delta + amount_healed
+	var delta_health = - DAMAGE_PER_SECOND * delta + amount_healed
 	health += delta_health
-		
+
 	if health >= MAX_HEALTH:
 		health = MAX_HEALTH
-	
+
 	if health < 0:
 		health = 0
 		die()
@@ -126,7 +127,7 @@ func _physics_process(delta: float) -> void:
 
 
 	if not host_character:
-		return  # after this is host-only logic
+		return # after this is host-only logic
 
 	if not host_character.is_on_floor():
 		host_character.velocity += host_character.get_gravity() * delta

@@ -5,19 +5,14 @@ const MAX_HEALTH = 200.0
 const FLEE_DISTANCE = 50.0
 
 @export var walk_speed: float = 1.5 # m/s - normal walking speed
-@export var chase_speed: float = 4.0 # m/s - speed when chasing/alerted
 @export var flee_speed: float = 5.0 # m/s - speed when fleeing/alerted
-@export var search_speed: float = 0.75 # m/s - slower speed while searching
-@export var ALERT_RANGE = 100.0 # 5 meter alert detection range
-@export var combat_radius: float = 2.0 # Distance to enter combat state
 @onready var crew_animated: Node3D = %crew_animated
 
 # States
-enum State {IDLE, WAITING_TO_MOVE, MOVE, ALERTED, CHASING, SEARCHING, COMBAT, DEATH, FLEEING}
+enum State {IDLE, WAITING_TO_MOVE, MOVE, ALERTED, DEATH, FLEEING}
 var state: State = State.IDLE
 var health = MAX_HEALTH
 var is_alive: bool = true
-var is_in_combat: bool = false
 
 # Timer
 var idle_wait_time: float = 1.5
@@ -64,7 +59,6 @@ func die() -> void:
 	if is_alive:
 		print("CrewMember died: ", self )
 		is_alive = false
-		is_in_combat = false
 		state = State.DEATH
 		crew_animated.position += Vector3.UP * 0.2
 		crew_animated.global_rotate(Vector3.RIGHT, PI / 2) # TODO animation
@@ -132,12 +126,6 @@ func _physics_process(delta: float) -> void:
 				_on_move()
 			State.ALERTED:
 				_on_alerted()
-			State.CHASING:
-				_on_chasing()
-			State.SEARCHING:
-				_on_searching(delta)
-			State.COMBAT:
-				_on_combat()
 			State.DEATH:
 				_on_death()
 			State.FLEEING:
@@ -181,87 +169,9 @@ func _on_fleeing() -> void:
 	# Flee quickly
 	navigation_agent_3d.velocity = direction * flee_speed
 
-func _on_chasing() -> void:
-	# Navigate to the fixed alert position (don't continuously track player)
-	var current_position = global_transform.origin
-	var next_position = navigation_agent_3d.get_next_path_position()
-	var direction = (next_position - current_position).normalized()
-
-	navigation_agent_3d.velocity = direction * chase_speed
-
-	# Check if we've reached the alert position
-	var distance_to_target = global_position.distance_to(alert_target_position)
-	if distance_to_target <= combat_radius:
-		print("Crew member entering combat!")
-		velocity = Vector3.ZERO
-		is_in_combat = true
-		state = State.COMBAT
-	elif distance_to_target < 2.0:
-		print("Crew member reached alert position, searching...")
-		velocity = Vector3.ZERO
-		search_timer = search_duration
-		search_move_timer = 0.0 # Start moving immediately
-		state = State.SEARCHING
-
-func _on_combat() -> void:
-	# In combat - face target and attack
-	var distance_to_target = global_position.distance_to(alert_target_position)
-
-	# If target moved away, resume chasing
-	if distance_to_target > combat_radius * 1.5:
-		print("Target moved away, resuming chase")
-		is_in_combat = false
-		state = State.CHASING
-		return
-
-	# Face the target
-	var direction_to_target = (alert_target_position - global_position).normalized()
-	if direction_to_target.length() > 0.1:
-		crew_animated.rotation.y = atan2(direction_to_target.x, direction_to_target.z)
-
-	# TODO: Add attack logic here
-	velocity = Vector3.ZERO
-
 func _on_death() -> void:
 	# Dead - do nothing
 	velocity = Vector3.ZERO
-
-func _on_searching(delta: float) -> void:
-	# Move around the alert location in a 1m radius
-	search_timer -= delta
-	search_move_timer -= delta
-
-	# Pick a new random position within 1m radius
-	if search_move_timer <= 0.0:
-		var random_offset = Vector3(
-			randf_range(-1.0, 1.0),
-			0.0,
-			randf_range(-1.0, 1.0)
-		).normalized() * randf_range(0.2, 1.0) # Random distance between 0.2-1.0m
-
-		var search_position = alert_target_position + random_offset
-
-		# Ensure position is valid on navmesh
-		var valid_position = NavigationServer3D.map_get_closest_point(
-			navigation_agent_3d.get_navigation_map(),
-			search_position
-		)
-
-		navigation_agent_3d.target_position = valid_position
-		search_move_timer = search_move_interval
-
-	# Navigate to current search position
-	var current_position = global_transform.origin
-	var next_position = navigation_agent_3d.get_next_path_position()
-	var direction = (next_position - current_position).normalized()
-
-	# Move slower while searching
-	navigation_agent_3d.velocity = direction * search_speed
-
-	if search_timer <= 0.0:
-		print("Crew member finished searching, resuming patrol")
-		is_alerted = false
-		state = State.IDLE
 
 func _on_idle() -> void:
 	velocity = Vector3.ZERO
@@ -314,5 +224,5 @@ func _on_vision_area_body_entered(body: Node3D) -> void:
 
 func _on_navigation_agent_3d_navigation_finished() -> void:
 	# Only return to idle if not alerted
-	if state != State.CHASING:
+	if state != State.FLEEING:
 		state = State.IDLE

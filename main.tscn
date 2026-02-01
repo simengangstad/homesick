@@ -104,7 +104,7 @@ environment = SubResource("Environment_0xm2m")
 [node name="Crew" type="Node3D" parent="." unique_id=2011600878]
 
 [node name="1" parent="Crew" unique_id=1995726610 instance=ExtResource("2_0xm2m")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -1)
+transform = Transform3D(-0.99941677, 0, -0.034149356, 0, 1, 0, 0.034149356, 0, -0.99941677, 0, 1, -1)
 
 [node name="2" parent="Crew" unique_id=533663881 instance=ExtResource("2_0xm2m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.6, 1, -15.067)

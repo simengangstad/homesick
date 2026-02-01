@@ -44,6 +44,12 @@ var attached_facehugger: FaceHugger = null
 func attach_facehugger(facehugger: FaceHugger) -> void:
 	attached_facehugger = facehugger
 	visible = false
+	
+	# Hack to look the correct way when taking over
+	# walk anim only rotates crew_animated
+	global_rotation = crew_animated.global_rotation
+	global_rotate(Vector3.UP, PI)
+	crew_animated.rotation = Vector3.ZERO
 
 # This is called by the facehugger when detaching
 func detach_facehugger() -> void:

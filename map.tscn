@@ -1,26 +1,30 @@
 [gd_scene format=3 uid="uid://bxby3apsgxlug"]
 
-[ext_resource type="PackedScene" uid="uid://dgixw0xo4kv6" path="res://scenes/Wing.tscn" id="1_e0an3"]
+[ext_resource type="PackedScene" uid="uid://dgixw0xo4kv6" path="res://scenes/Wing1.tscn" id="1_e0an3"]
 [ext_resource type="VoxelGIData" uid="uid://c2i62wcwut7ct" path="res://scenes/lamps/map.VoxelGI_data.res" id="2_wijl4"]
 [ext_resource type="PackedScene" uid="uid://1jkthg7l7d66" path="res://scenes/corridors/Corridor1.tscn" id="3_e0an3"]
 [ext_resource type="PackedScene" uid="uid://1nvyn4nn5jbr" path="res://scenes/Bridge.tscn" id="4_p5pve"]
 [ext_resource type="PackedScene" uid="uid://bllpwqo5ts324" path="res://scenes/corridors/Corridor2.tscn" id="5_urblq"]
+[ext_resource type="PackedScene" uid="uid://bma4xntajasff" path="res://scenes/Wing2.tscn" id="6_iw27f"]
 
 [node name="Map" type="Node3D" unique_id=2005482293]
 
-[node name="LeftWing" parent="." unique_id=919384817 groups=["navigation_mesh_source_group"] instance=ExtResource("1_e0an3")]
+[node name="Wing1" parent="." unique_id=919384817 groups=["navigation_mesh_source_group"] instance=ExtResource("1_e0an3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52687454, 0, 0)
 
 [node name="VoxelGI" type="VoxelGI" parent="." unique_id=908923434]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.294228, 0, 9.627228)
-size = Vector3(89.27344, 20, 54.885315)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.37281, 0, 45.66243)
+size = Vector3(100, 20, 150)
 data = ExtResource("2_wijl4")
 
 [node name="Corridor" parent="." unique_id=805101939 instance=ExtResource("3_e0an3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.3, 0, 20.7)
 
 [node name="Bridge" parent="." unique_id=826909225 instance=ExtResource("4_p5pve")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 57.300003, 0, 26.900002)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 59.500004, 0, 106.92248)
 
 [node name="Corridor2" parent="." unique_id=200884308 instance=ExtResource("5_urblq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.3, 0, 24.675)
+
+[node name="EngineRoom" parent="." unique_id=1729730701 instance=ExtResource("6_iw27f")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 59.7, 0, 106.75)

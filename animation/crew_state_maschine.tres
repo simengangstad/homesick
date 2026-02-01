@@ -38,9 +38,6 @@ advance_expression = "velocity.length() <= 2"
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ve1jp"]
 advance_mode = 2
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_a5yp4"]
-advance_mode = 2
-
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qru0g"]
 xfade_time = 2.0
 advance_expression = "!is_in_combat"
@@ -50,16 +47,25 @@ xfade_time = 2.0
 advance_expression = "is_in_combat"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_x7kii"]
+xfade_time = 0.2
 advance_mode = 2
-advance_expression = "state == State.DEATH
+advance_expression = "!is_alive
 "
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8xuhe"]
+advance_mode = 2
+advance_expression = "!is_alive"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_a5yp4"]
+advance_mode = 2
+advance_expression = "!is_alive"
 
 [resource]
 "states/Action Idle To Fight Idle/node" = SubResource("AnimationNodeAnimation_ke5iy")
 "states/Action Idle To Fight Idle/position" = Vector2(541.0658, 232.66666)
 states/Dying/node = SubResource("AnimationNodeAnimation_rk1x8")
 states/Dying/position = Vector2(786.44446, 102.95108)
-states/End/position = Vector2(975.2778, 103.316864)
+states/End/position = Vector2(999.1667, 98.360306)
 states/Idle/node = SubResource("AnimationNodeAnimation_ve1jp")
 states/Idle/position = Vector2(541, 102)
 states/Jogging/node = SubResource("AnimationNodeAnimation_60taw")
@@ -67,5 +73,5 @@ states/Jogging/position = Vector2(541.29626, -141.11111)
 states/Start/position = Vector2(286.72223, 100.172844)
 states/Walking/node = SubResource("AnimationNodeAnimation_8xuhe")
 states/Walking/position = Vector2(539.5, -26)
-transitions = ["Idle", "Walking", SubResource("AnimationNodeStateMachineTransition_60taw"), "Walking", "Idle", SubResource("AnimationNodeStateMachineTransition_ke5iy"), "Walking", "Jogging", SubResource("AnimationNodeStateMachineTransition_rk1x8"), "Jogging", "Walking", SubResource("AnimationNodeStateMachineTransition_lp7vi"), "Start", "Idle", SubResource("AnimationNodeStateMachineTransition_ve1jp"), "Dying", "End", SubResource("AnimationNodeStateMachineTransition_a5yp4"), "Action Idle To Fight Idle", "Idle", SubResource("AnimationNodeStateMachineTransition_qru0g"), "Idle", "Action Idle To Fight Idle", SubResource("AnimationNodeStateMachineTransition_ays1o"), "Idle", "Dying", SubResource("AnimationNodeStateMachineTransition_x7kii")]
-graph_offset = Vector2(162, -159)
+transitions = ["Idle", "Walking", SubResource("AnimationNodeStateMachineTransition_60taw"), "Walking", "Idle", SubResource("AnimationNodeStateMachineTransition_ke5iy"), "Walking", "Jogging", SubResource("AnimationNodeStateMachineTransition_rk1x8"), "Jogging", "Walking", SubResource("AnimationNodeStateMachineTransition_lp7vi"), "Start", "Idle", SubResource("AnimationNodeStateMachineTransition_ve1jp"), "Action Idle To Fight Idle", "Idle", SubResource("AnimationNodeStateMachineTransition_qru0g"), "Idle", "Action Idle To Fight Idle", SubResource("AnimationNodeStateMachineTransition_ays1o"), "Idle", "Dying", SubResource("AnimationNodeStateMachineTransition_x7kii"), "Walking", "Dying", SubResource("AnimationNodeStateMachineTransition_8xuhe"), "Jogging", "Dying", SubResource("AnimationNodeStateMachineTransition_a5yp4")]
+graph_offset = Vector2(217, -69)

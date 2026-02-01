@@ -60,8 +60,6 @@ func die() -> void:
 		print("CrewMember died: ", self )
 		is_alive = false
 		state = State.DEATH
-		crew_animated.position += Vector3.UP * 0.2
-		crew_animated.global_rotate(Vector3.RIGHT, PI / 2) # TODO animation
 
 func _ready() -> void:
 	# Add to crew member group for easy reference
@@ -149,7 +147,7 @@ func _on_fleeing() -> void:
 	# Fleeing away from the fixed alert position (don't continuously track player)
 	var vector_alert_to_crewmember = global_position - alert_target_position
 	if vector_alert_to_crewmember.length() > FLEE_DISTANCE:
-		state = State.IDLE  # far enough away
+		state = State.IDLE # far enough away
 		return
 	var flee_direction = vector_alert_to_crewmember.normalized()
 	var flee_target = global_position + flee_direction * FLEE_DISTANCE
